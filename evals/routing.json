@@ -253,6 +253,42 @@
       "prompt": "I have to build a document with a TDoc header, revision history and numbered clauses, and it has to pass the review - what is the order of work?",
       "expected_skills": ["sdo-project-setup", "sdo-drafting", "sdo-docx"],
       "note": "A compound request: setup first, then the skeleton, then the mechanics."
+    },
+    {
+      "id": 43,
+      "prompt": "What is the difference between a 3GPP Study Item, a Feature, a Building Block and a Work Task?",
+      "expected_skills": ["3gpp-working-groups"],
+      "note": "Work item hierarchy and WID requirements."
+    },
+    {
+      "id": 44,
+      "prompt": "What does the version number of TS 38.331 15.1.0 mean, and when does a spec version jump to 3.0.0?",
+      "expected_skills": ["3gpp-specifications"],
+      "note": "x.y.z version semantics and the lifecycle progression."
+    },
+    {
+      "id": 45,
+      "prompt": "Can we add a brand-new feature to a frozen 3GPP specification with a CR?",
+      "expected_skills": ["3gpp-change-request"],
+      "note": "Category B rules and the frozen-spec exception."
+    },
+    {
+      "id": 46,
+      "prompt": "Our 3GPP working group wants to decide an issue between meetings by e-mail - what is the procedure?",
+      "expected_skills": ["3gpp-meetings"],
+      "note": "E-mail decision phases and chair guidelines."
+    },
+    {
+      "id": 47,
+      "prompt": "An obsolete 3GPP specification should be withdrawn - what does that require?",
+      "expected_skills": ["3gpp-releases"],
+      "note": "Withdrawal prerequisites, WI objective and notice."
+    },
+    {
+      "id": 48,
+      "prompt": "Who reviews the CRs of a 3GPP specification before the working group agrees them?",
+      "expected_skills": ["3gpp-working-groups"],
+      "note": "Specification rapporteur duties."
     }
   ]
 }

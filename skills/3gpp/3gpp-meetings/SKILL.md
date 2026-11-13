@@ -1,6 +1,6 @@
 ---
 name: 3gpp-meetings
-description: Meeting structure, naming conventions, quarterly plenaries, and meeting pages. Use when parsing 3GPP meeting data, understanding meeting schedules, or working with meeting metadata from 3GPP portal.
+description: Meeting structure, naming conventions, quarterly plenaries, meeting pages, and decisions between meetings. Use when parsing 3GPP meeting data, understanding meeting schedules, working with meeting metadata from the 3GPP portal, or asking how 3GPP groups decide issues by e-mail between meetings.
 ---
 
 # 3GPP Meetings
@@ -140,6 +140,14 @@ The 3GPP Meeting Calendar is available on the 3GU Portal:
 - Portal: <https://portal.3gpp.org/#/55930-meetings>
 - Shows all TSG meetings
 - Includes registration and check-in information
+
+## Decisions Between Meetings
+
+Working groups can take decisions between meetings via e-mail decisions
+("cybermeetings") - authority, launch, debate, agreement and announcement
+phases, chair guidelines and the documentation rules:
+`references/email-decisions.md`. Outcome statuses for contributions and
+CRs: `3gpp-change-request`.
 
 ## Cross-References
 

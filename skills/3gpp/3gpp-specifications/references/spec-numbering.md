@@ -149,34 +149,24 @@ Specs are assigned to Working Groups based on their scope:
 
 ## Version Control
 
-### Spec Versions
-
-- **Initial version**: When first published as TS/TR
-- **Revisions**: Numbered versions created via Change Requests
-- **Dot notation**: Decimal numbering (e.g., 21.456.1)
-
-**Example Revision Numbering:**
-
-- Initial: 21.456
-- First revision: 21.456.1
-- Second revision: 21.456.2
-- Third revision: 21.456.3
-
 ### Version Number Format
 
-Spec version numbers follow the format: `<series>.<version>`
+Spec versions are three fields `x.y.z`:
+
+| Field | Meaning | Incremented when |
+|-------|---------|------------------|
+| x | Release identity | TSG approval, or propagation to a new Release |
+| y | Technical changes | An approved Change Request |
+| z | Editorial changes | MCC editorial fix only |
 
 **Examples:**
 
-- `21.456.0` - Initial version of spec 21.456
-- `21.456.1` - First revision of spec 21.456
-- `22.101.3` - Third revision of spec 22.101
+- `26.260` `19.1.0` - TS 26.260, Release 19, one approved technical CR since `19.0.0`
+- `22.101` `17.9.0` - TS 22.101, Release 17
+- Rel-99 specs carry major version `99`; there is no Release 1999 version `3`
 
-## Versioning in Practice
-
-- **Dot notation**: Use decimal versions for clarity (e.g., 21.456.1)
-- **Editorial changes**: Occasionally updated by MCC, not versioned
-- **Major/minor changes**: Some specs have major version increments between releases
+Version lifecycle stages (draft, under change control, frozen, closed,
+withdrawn): `references/spec-lifecycle.md`.
 
 ## Database References
 

@@ -1,6 +1,6 @@
 ---
 name: 3gpp-releases
-description: 3GPP release structure, versioning, TSG rounds, and release freeze concept. Use when understanding 3GPP release numbering, TSG round schedules, or finding specifications in releases.
+description: 3GPP release structure, versioning, TSG rounds, release freeze concept, propagation, and withdrawal. Use when understanding 3GPP release numbering, TSG round schedules, finding specifications in releases, or working with frozen/closed/withdrawn specs and release propagation.
 ---
 
 # 3GPP Releases
@@ -15,17 +15,12 @@ description: 3GPP release structure, versioning, TSG rounds, and release freeze 
 
 ### Release Numbering
 
-3GPP uses a **version numbering scheme**:
+A specification's **major version** is its Release identity: Rel-99 = `99`,
+Rel-4 = `4`, Rel-18 = `18`. The full version format `x.y.z` and the
+lifecycle stages: `3gpp-specifications`.
 
-- **Two-digit series number**: 21, 22, 23, etc. (indicates major technical version)
-- **Three-digit spec number**: Incrementing within each series (e.g., 21.456, 21.457)
-- **Complete format**: `21.456` (Series number + spec number)
-
-**Examples:**
-
-- Release 21: TS 21.456, 21.457, 21.458
-- Release 22: TS 22.101, 22.102, 22.103
-- Release 4: TS 4.001, TR 4.002
+Spec numbers themselves (`21.456`, `38.331`) belong to technical-domain
+series and are independent of the Release - see `3gpp-specifications`.
 
 ### Release Timeline
 
@@ -95,6 +90,12 @@ https://www.3gpp.org/ftp/Specs/<YYYY>-<MM>/
 - **Definition**: Point after which only corrections are allowed
 - **Backward Compatibility**: Major focus to ensure systems remain compatible
 - **Forward Compatibility**: Building compatibility for future releases (e.g., NSA in early 5G NR)
+
+## Release Procedures
+
+Propagation between Releases, which CR categories the frozen / closed /
+withdrawn stages allow, and how specs get withdrawn:
+`references/release-procedures.md`.
 
 ## Closed Releases
 

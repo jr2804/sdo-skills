@@ -1,6 +1,6 @@
 ---
 name: 3gpp-specifications
-description: TS and TR numbering, spec file formats, FTP directory structure, and accessing 3GPP specifications. Use when working with 3GPP specification numbering, finding spec files, or understanding spec directory organization.
+description: TS and TR numbering, spec file formats, specification lifecycle and version format, FTP directory structure, and accessing 3GPP specifications. Use when working with 3GPP specification numbering, the spec lifecycle or what a version like `x.y.z` means, finding spec files, or understanding spec directory organization.
 ---
 
 # 3GPP Specifications
@@ -18,7 +18,8 @@ description: TS and TR numbering, spec file formats, FTP directory structure, an
 - **Series**: 21 requirements, 22-24 service/realization/signalling, 25/36-38 radio (UTRA, LTE, NR), 26/32 codecs and OAM, 31-35 security and terminal testing
 - **Type prefixes**: `TS` (normative) and `TR` (informative)
 - **Files**: Word™ (`.doc`) for review, Zip™ (`.zip`) for distribution
-- **Versions**: dot notation, e.g. `21.456.0` (initial) → `21.456.1`, `21.456.2`
+- **Versions**: `x.y.z` - x = Release identity (Rel-99 = `99`), y = technical change, z = editorial change (e.g. `26.260` `19.1.0`)
+- **Lifecycle**: draft `0.y.z` → `1.0.0` (TSG information) → `2.0.0` (TSG approval) → `x.0.0` under change control, then frozen / closed / withdrawn
 - **FTP root**: `https://www.3gpp.org/ftp/Specs/<YYYY>-<MM>/` (one directory per TSG round)
 - **Publication**: MCC aims to publish all specs within 4 weeks after the TSG plenary
 
@@ -32,6 +33,7 @@ description: TS and TR numbering, spec file formats, FTP directory structure, an
 
 ## Reference Files
 
+- `references/spec-lifecycle.md` - creation, major version meanings (`0.y.z` draft, `1.0.0`, `2.0.0`, `x.0.0` change control), spec states, publication authorization
 - `references/spec-numbering.md` - TS vs TR, numbering scheme and series table, spec categories, file naming, WG ownership, version control, CR/work item databases
 - `references/spec-ftp-structure.md` - FTP directory layout, TSG round examples, delta directories, release management, finding spec files in code
 

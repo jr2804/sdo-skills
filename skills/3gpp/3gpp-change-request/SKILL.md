@@ -2,7 +2,7 @@
 name: 3gpp-change-request
 description: Change Request procedure, workflow, status tracking, CR database, revision handling, and step-by-step instructions. Use when working with 3GPP Change Requests to modify specifications, understanding CR lifecycle, revising an existing CR, or querying CR status.
   Use when the user asks for the CR number format, a CR cover sheet, the CR
-  submission checklist, CR status codes, CR categories (F / A / TEI), mirror
+  submission checklist, CR status codes, CR categories (F / A / B / C / TEI), mirror
   CRs, work item codes, the CR databases, how a CR is drafted, agreed and
   approved, or how to revise a CR (CR revision number, "revision of" marker,
   the portal's "Is revision of:" field and the CR template generator), or who
@@ -51,9 +51,11 @@ convention: `references/cr-format.md`.
 
 ## CR Categories
 
-Three categories: **F** (corrective), **A** (mirror) and **TEI** (technical
-enhancement or improvement). A mirror CR applies the same change to another
-Release of the same spec. Definitions: `references/cr-format.md`.
+Five categories: **F** (corrective), **A** (mirror), **B** (new feature),
+**C** (functional enhancement) and **TEI** (technical enhancement or
+improvement without its own work item). A mirror CR applies the same change
+to another Release of the same spec. Definitions, frozen-spec rules and the
+TEI usage restrictions: `references/cr-format.md`.
 
 ## Mirror CRs
 
@@ -99,8 +101,9 @@ worked example: `references/cr-revision.md`.
 ## Reference Files
 
 - `references/cr-format.md` - CR number format, components and examples, CR
-  status table, CR categories, document sections, revision history, file naming
-  convention, work item codes, CR databases, resources
+  status table, CR categories (F / A / B / C / TEI) and TEI rules, document
+  sections, revision history, file naming convention, work item codes, CR
+  databases, resources
 - `references/cr-checklist.md` - CR submission checklist, common pitfalls, best
   practices, mirror CR and editorial concepts
 - `references/cr-revision.md` - revising a CR: what changes, the portal
