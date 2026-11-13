@@ -151,7 +151,11 @@ Calgary, Canada, 16th Nov 2026 - 20th Nov 2026     revision of S4-261186
 The marker is a tab, then the text `revision of` (with a trailing space) and
 the TDoc number of the version being revised - lowercase, no colon. It is
 right-aligned through a right tab stop at 9639 twips, the same stop that
-right-aligns the TDoc number on line 1.
+right-aligns the TDoc number on line 1. The number in the marker uses a
+non-breaking hyphen for its dash, like every TDoc number written into a
+document -- the rule is in `sdo-drafting/references/3gpp/tdoc.md`, the
+OOXML encodings in
+`sdo-docx/references/formatting/text-formatting.md`.
 
 The predecessor already carries such a marker, and it points one step
 further back: `S4-261186`, the revision 1, says `revision of S4-260953`.

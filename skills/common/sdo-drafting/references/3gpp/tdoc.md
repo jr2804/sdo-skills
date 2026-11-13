@@ -18,6 +18,19 @@ submissions (TDocs).
 See `sdo-docx/references/formatting/headings.md` for full rules. The
 `References` section is unnumbered and always the last section.
 
+## Writing TDoc numbers in documents
+
+Wherever a TDoc number appears as document text -- the header/cover lines,
+the `revision of` marker, References entries, body prose -- every dash
+inside the number is a **non-breaking hyphen** (`S4‑261234`, U+2011), so
+the number can never split across a line break. The regular hyphen-minus
+is reserved for everything outside the document: file names, URLs and
+portal form fields (`S4-261234`).
+
+Type the non-breaking hyphen in Word with Ctrl+Shift+Hyphen. Matching and
+replacing the two OOXML encodings (plain character vs. `<w:noBreakHyphen/>`
+element) is covered by `sdo-docx/references/formatting/text-formatting.md`.
+
 ## Reference list entries (TDoc citations)
 
 Mechanics of the References section (entry style, SEQ fields, bookmarks,

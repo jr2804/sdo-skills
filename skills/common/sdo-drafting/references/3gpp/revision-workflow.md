@@ -56,6 +56,12 @@ is the TDoc number from the *previous* editing session.
 | 5 | `Normal` (bold Arial) | `Agenda item:` · `<w:tab/>` · `<agenda_item>` |
 | 6 | `Normal` (bold Arial) | `Document for:` · `<w:tab/>` · `<target>` |
 
+Every `<tdoc>` and `<revision_of>` number written into these runs carries
+a non-breaking hyphen for its dash, not the ASCII hyphen of the file name
+-- see the TDoc conventions in `references/3gpp/tdoc.md`; matching and
+replacing the two OOXML encodings is covered by
+`sdo-docx/references/formatting/text-formatting.md`.
+
 Use officecli `raw-set` with XPath to patch runs. See `sdo-docx`
 for the safe raw-set patterns.
 

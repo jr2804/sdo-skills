@@ -87,6 +87,10 @@ def normalize_tdoc_id(tdoc_id: str) -> str:
 The tested implementation lives in `scripts/tdoc_pattern.py` ->
 `normalize_tdoc_id`.
 
+The uppercase ASCII form is for matching, storage and file names. When a
+TDoc number is written as document text, its dash is a non-breaking
+hyphen instead -- see `sdo-drafting/references/3gpp/tdoc.md`.
+
 ### Example
 
 ```python

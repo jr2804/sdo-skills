@@ -19,6 +19,22 @@
 - Insert a non-breaking space between "Figure" / "Table" and their number
   in captions and cross-references: e.g. `Figure&#160;1`, `Table&#160;1`.
 
+## Non-breaking hyphens
+
+- The non-breaking hyphen is U+2011 (`&#8209;` / `\u2011`). Word inserts
+  it via Insert → Symbol → Special Characters → Nonbreaking hyphen
+  (Ctrl+Shift+Hyphen).
+- In OOXML it exists in two encodings: a hyphen typed through the Word
+  dialog becomes the `<w:noBreakHyphen/>` run element, while pasted
+  U+2011 text stays a plain character inside `<w:t>`. Both render
+  identically and neither allows a line break at the hyphen.
+- Plain-text matching does not see through the element form: the
+  underlying text contains no hyphen character there. When replacing
+  text that carries non-breaking hyphens (for example renumbering a
+  cited document number), match or rewrite both encodings. When
+  inserting fresh text, the plain U+2011 character in `<w:t>` is the
+  simpler, safe form.
+
 ## Alignment
 
 - Never insert multiple consecutive spaces to achieve visual alignment. Use

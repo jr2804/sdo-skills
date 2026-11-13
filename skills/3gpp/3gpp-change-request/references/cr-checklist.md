@@ -54,6 +54,7 @@ and the worked example are in `references/cr-revision.md`.
 6. **New CR number on a revision**: A revision keeps the CR number of the version it revises
 7. **Missing "revision of" marker**: The portal template does not add it - the marker has to be inserted by hand
 8. **Stale "revision of" marker**: When the cover page is taken over from the predecessor, its marker still names the version *it* revised - point it at the version you are revising
+9. **Regular hyphen inside a TDoc number**: every dash inside a TDoc number written as document text (cover lines, the `revision of` marker, References entries, body) is a non-breaking hyphen - see `sdo-drafting/references/3gpp/tdoc.md`
 
 ## Best Practices
 
