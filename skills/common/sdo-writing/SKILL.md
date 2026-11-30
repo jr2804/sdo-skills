@@ -106,6 +106,7 @@ SDO-agnostic; the per-SDO drafting skill wins on spelling variant.
 - `references/mechanical-conventions.md` -- the 11-section ITU ELSG extract:
   written style, spelling, hyphens, punctuation, adjectives, numbers, proper
   names, capitalization, abbreviations, layout, non-discriminatory language
-- `sdo-docx` -- .docx style rules and safe editing operations
+- `sdo-docx` -- .docx style rules and safe editing operations (tracked
+  changes: keep every edit minimal -- see `tracked-changes-advanced.md`)
 - `sdo-drafting` -- deliverable skeletons, requirements language, numbering,
   and the per-SDO overrides (ETSI, 3GPP, ITU-T) in its reference sub-trees

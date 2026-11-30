@@ -8,8 +8,16 @@ accepting and rejecting the result in Word.
 
 ## Keep visible changes minimal
 
+Delegates review revision-marked drafts to see *exactly* what changed; a
+wholesale delete-and-reinsert hides the real delta and slows consensus.
+
 - Change only the words that must change. A sign flip is two word swaps
   (`left` -> `right`, `right` -> `left`), not a deleted and retyped sentence.
+- Keep everything unchanged outside `<w:del>`/`<w:ins>`: surrounding words,
+  sentence structure, requirement tags (`[HPR-01]`) and `NOTE –` prefixes
+  stay untouched runs.
+- Delete and replace a full sentence or paragraph only when its meaning or
+  structure changes completely.
 - Do not stack changes on changes. When your own, not yet agreed revision is
   superseded, remove it (reject it) and apply the new edit to the original
   text, instead of deleting your own insertion as a further revision.
@@ -73,10 +81,18 @@ inside one `<w:ins>`, and delete the text it replaces with `<w:del>`:
 The cached result must match what the bookmark contains (here the bookmark
 spans `Table 7`), so the text is right before Word updates the field.
 
+**Deleting field instructions:** when a tracked deletion removes runs that
+carry a field instruction (e.g. a deleted table/figure caption whose number
+comes from a `{SEQ ...}` field), convert the `<w:instrText>` inside the
+deleted run to `<w:delInstrText>`. Leaving `<w:instrText>` inside `<w:del>`
+passes `officecli validate`, but Microsoft Word reports the file as
+corrupted.
+
 ## Equations (OMML)
 
 - **Changing a math run:** wrap the old `<m:r>` in `<w:del>` and the new one in
   `<w:ins>`. Deleted math keeps `<m:t>`; there is no math `delText`.
+
 - **Inserting or deleting a whole equation object:** mark every `<m:r>` and
   also every `<m:ctrlPr>`, so rejecting leaves no empty placeholder boxes:
 
@@ -95,6 +111,9 @@ spans `Table 7`), so the text is right before Word updates the field.
 
 Word renumbers `w:id` values when it saves. Determine the maximum id of the
 current file before every batch of new revisions, and start above it.
+Bookmark ids share the same space: the maximum must span
+`<w:bookmarkStart>`/`<w:bookmarkEnd>` as well -- see the computation recipe
+in `tracked-changes.md`.
 
 ## Renaming revision authors
 

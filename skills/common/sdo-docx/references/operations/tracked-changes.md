@@ -2,8 +2,10 @@
 
 Correct XML structures for revision marks in .docx documents. These must be
 applied via `officecli raw-set` -- high-level commands cannot produce them.
-Edits inside other authors' revisions, fields, equations, author renaming and
-verification in Word: `references/operations/tracked-changes-advanced.md`.
+Keep every edit minimal -- word- or phrase-level, never a wholesale
+delete-and-reinsert (`references/operations/tracked-changes-advanced.md`).
+That file also covers edits inside other authors' revisions, fields,
+equations, author renaming and verification in Word.
 
 ## Critical rule: paragraph mark and runs are marked separately
 
@@ -186,7 +188,7 @@ ______________________________________________________________________
 
 | Attribute | Value | Notes |
 |-----------|-------|-------|
-| `w:id` | Positive integer | Must be unique across ALL tracked changes in the document. Start from a high number (e.g. 100) to avoid collisions with existing revisions. |
+| `w:id` | Positive integer | Must be unique across ALL tracked changes in the document. Compute max + 1 across all `w:ins`/`w:del` **and** all `w:bookmarkStart`/`w:bookmarkEnd` elements -- bookmark ids share the same space. |
 | `w:author` | Author name string | Must match the document's current author or the name shown in the revision. Use `mise x github:iOfficeAI/OfficeCLI -- officecli get <doc> "//w:ins/@w:author"` to find existing author names. |
 | `w:date` | ISO 8601 timestamp | `2026-05-22T10:00:00Z` format. Use current date/time. |
 
@@ -197,7 +199,8 @@ ______________________________________________________________________
 ```bash
 mise x github:iOfficeAI/OfficeCLI -- officecli query doc.docx "inserts" --json
 # Parse the max `w:id` across all <w:ins> and <w:del> elements.
-# Use max_id + 1 for the new change marker.
+# Include <w:bookmarkStart>/<w:bookmarkEnd>: their w:id values share the
+# same space. Use max_id + 1 for the new change marker.
 ```
 
 ______________________________________________________________________
@@ -211,7 +214,7 @@ ______________________________________________________________________
 | `<w:del><w:r><w:t>text</w:t></w:r></w:del>` | Run-level deletion with `<w:t>` instead of `<w:delText>` -- text not shown as deleted. |
 | `xml:space` missing on `<w:delText>` | Leading/trailing spaces in deleted text are stripped. |
 | Deletion marker on the preceding paragraph mark when inserting a paragraph | Accepting merges the preceding paragraph into the new one. Mark only the new paragraph. |
-| Reusing `w:id` values | Revision markers collide; some changes may not render correctly. |
+| Reusing `w:id` values | Revision markers collide; some changes may not render correctly. The id space also includes `<w:bookmarkStart>`/`<w:bookmarkEnd>`. |
 
 ______________________________________________________________________
 
