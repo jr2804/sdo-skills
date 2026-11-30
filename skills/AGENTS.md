@@ -21,8 +21,7 @@ skills/
 - **Does not own:** how skills are installed or vendored (`src/sdo_skills/`), which
   layers a consumer enables (consumer project profiles), tool behaviour of
   `officecli` / `etsi-portal-tool`.
-- Design rationale and the consolidation backlog live in
-  `docs/skills/architecture.md` and `docs/skills/backlog.md` - not here.
+- Design rationale lives in `docs/skills/architecture.md` - not here.
 
 ## Local Contracts
 
@@ -107,8 +106,7 @@ mise x uv -- uv run scripts/add_bookmarks.py --doc <doc> --spec <spec>
 - **Adding a skill:** create `<layer>/<skill-id>/SKILL.md`, keep the body rule-first
   (what to do, in order), put evidence and lookups in `references/`, then run the
   linter.
-- **Merging skills:** merge into the canonical ID from
-  `docs/skills/backlog.md`, move unaffected detail to `references/`, add a one-line
+- **Merging skills:** merge into the canonical ID, move unaffected detail to `references/`, add a one-line
   pointer under "Moved" only if external documents link to the old ID.
 - **Renaming an ID is a breaking change:** update consumer project profiles
   (`skills.sources`, permissions, prompts) in the same change.

@@ -46,9 +46,8 @@ never loads 3GPP or ITU-T skills.
 | 3GPP     | `3gpp-basics`, `3gpp-meetings`, `3gpp-working-groups`, `3gpp-releases`, `3gpp-specifications`, `3gpp-tdocs`, `3gpp-change-request`, `3gpp-portal-authentication` |
 | ITU-T    | `itut-reference`, `itut-contributions` |
 
-Nineteen skills today, down from twenty-three before the consolidation pass.
-The target shape and the order of work are in
-[the consolidation backlog](docs/skills/backlog.md).
+Nineteen skills today, down from twenty-three before the consolidation
+pass. Open work is tracked as beads issues (`bd list`).
 
 ## Tools pull on demand
 
@@ -124,7 +123,7 @@ sdo-skills/
   evals/                  # routing cases (prompt -> expected skill)
   src/sdo_skills/         # package metadata; the linter lives in scripts/
   scripts/                # lint_skills.py and friends
-  docs/                   # Zensical site, design notes, backlog
+  docs/                   # Zensical site, design notes
   tests/                  # test suite
   .config/mise/           # task definitions
 ```

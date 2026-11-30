@@ -1,8 +1,8 @@
 # Skill architecture
 
 This page records *why* the tree is shaped the way it is. The operational rules
-for editing it live in `skills/AGENTS.md`; the open work lives in
-[the consolidation backlog](backlog.md).
+for editing it live in `skills/AGENTS.md`; the open work is tracked as beads
+issues in the `sdosk-*` tracker (`bd list`).
 
 ## What this repository is
 

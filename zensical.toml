@@ -15,7 +15,6 @@ nav = [
   { "API reference" = "reference/api.md" },
   { "Skills" = [
     { "Architecture" = "skills/architecture.md" },
-    { "Consolidation backlog" = "skills/backlog.md" },
   ] },
   { "Development" = [
     { "Contributing" = "contributing.md" },
