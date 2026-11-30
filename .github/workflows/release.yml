@@ -46,6 +46,11 @@ jobs:
     - name: Build package
       run: uv build
 
+    - name: Bundle skills tree
+      run: |
+        zip -r "skills-${GITHUB_REF_NAME#v}.zip" skills
+        mv "skills-${GITHUB_REF_NAME#v}.zip" dist/
+
     - name: Create release
       uses: softprops/action-gh-release@v3
       with:
