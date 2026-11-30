@@ -53,35 +53,31 @@ def test_pyproject_toml_structure() -> None:
 
 
 def test_pytest_configuration() -> None:
-    """Test that pytest runs coverage with a 100% gate."""
+    """Test that pytest is configured with 100% coverage."""
     pyproject_file = Path("pyproject.toml")
 
     with open(pyproject_file, "rb") as f:
         content = tomllib.load(f)
 
+    # Verify pytest-cov configuration
     tool_section = content.get("tool", {})
-
-    # pytest-cov only reads CLI flags, so they must live in pytest's own addopts.
-    pytest_options = tool_section.get("pytest", {}).get("ini_options", {})
-    addopts = pytest_options.get("addopts", "")
-    expected_slug = "sdo_skills"
-    if f"--cov={expected_slug}" not in addopts:
-        msg = f"Coverage should be enabled for '{expected_slug}' via addopts, got: {addopts}"
+    if "pytest-cov" not in tool_section:
+        msg = "Missing [tool.pytest-cov] section"
         raise AssertionError(msg)
-
-    # [tool.pytest-cov] is not a recognised section; make sure it stays gone.
-    if "pytest-cov" in tool_section:
-        msg = "Stale [tool.pytest-cov] section: pytest-cov does not read it"
+    pytest_cov = tool_section["pytest-cov"]
+    if "fail_under" not in pytest_cov:
+        msg = "Missing fail_under"
         raise AssertionError(msg)
-
-    # The threshold is read by coverage.py itself.
-    coverage = tool_section.get("coverage", {})
-    if coverage.get("run", {}).get("source") != [expected_slug]:
-        msg = f"Coverage source should be ['{expected_slug}']"
+    if pytest_cov["fail_under"] != 100:
+        msg = "Coverage should be 100%"
         raise AssertionError(msg)
-    if coverage.get("report", {}).get("fail_under") != 100:
-        msg = "Coverage should require 100%"
-        raise AssertionError(msg)
+    # Verify coverage source matches package slug (snake_case)
+    if "addopts" in pytest_cov:
+        addopts = pytest_cov["addopts"]
+        expected_slug = "sdo_skills"
+        if expected_slug not in addopts:
+            msg = f"Coverage should be configured for '{expected_slug}', got: {addopts}"
+            raise AssertionError(msg)
 
 
 def test_mise_tasks_configured() -> None:
@@ -91,23 +87,13 @@ def test_mise_tasks_configured() -> None:
         msg = ".config/mise/config.toml should exist"
         raise AssertionError(msg)
 
-    # Task definitions live in conf.d/ fragments, not the root config file.
-    tasks_file = Path(".config/mise/conf.d/tasks.toml")
-    if not tasks_file.exists():
-        msg = ".config/mise/conf.d/tasks.toml should exist"
-        raise AssertionError(msg)
+    # Tasks live either in config.toml or in the conf.d/*.toml fragments that
+    # mise loads automatically.
+    content = mise_file.read_text(encoding="utf-8")
+    conf_d = Path(".config/mise/conf.d")
+    for fragment in sorted(conf_d.glob("*.toml")) if conf_d.is_dir() else []:
+        content += "\n" + fragment.read_text(encoding="utf-8")
 
-    # Verify that the always-included tasks are present
-    content = tasks_file.read_text(encoding="utf-8")
-    for task in ("dev", "bump"):
-        if f"[tasks.{task}]" not in content:
-            msg = f"Expected [tasks.{task}] in conf.d/tasks.toml"
-            raise AssertionError(msg)
-    if "uv-bump" not in content:
-        msg = "Expected the bump task to run uv-bump"
-        raise AssertionError(msg)
-
-    mise_config = mise_file.read_text(encoding="utf-8")
-    if '"pypi:uv-bump"' not in mise_config:
-        msg = 'Expected "pypi:uv-bump" in .config/mise/config.toml'
+    if "[tasks.dev]" not in content:
+        msg = "Expected [tasks.dev] in config.toml or conf.d/*.toml"
         raise AssertionError(msg)

@@ -2,9 +2,9 @@
 site_name = "SDO Skills"
 site_description = "Portable agent skills for writing standards contributions and deliverables (ETSI, 3GPP, ITU-T)"
 site_author = "Jan.Reimes"
-site_url = "https://github.com/jr2804/sdo-skills"
-repo_url = "https://github.com/jr2804/sdo-skills"
-repo_name = "sdo-skills"
+# site_url and repo_url: set these once your repository is hosted
+# site_url = "https://example.com/sdo-skills"
+# repo_url = "https://example.com/sdo-skills"
 copyright = "Copyright &copy; 2026 Jan.Reimes"
 nav = [
   { "Home" = [
@@ -13,6 +13,10 @@ nav = [
     { "License" = "license.md" },
   ] },
   { "API reference" = "reference/api.md" },
+  { "Skills" = [
+    { "Architecture" = "skills/architecture.md" },
+    { "Consolidation backlog" = "skills/backlog.md" },
+  ] },
   { "Development" = [
     { "Contributing" = "contributing.md" },
     { "Code of Conduct" = "code_of_conduct.md" },
@@ -73,7 +77,7 @@ toggle.name = "Switch to system preference"
 # ----------------------------------------------------------------------------
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
-link = "https://github.com/jr2804/sdo-skills"
+# link = "https://example.com/sdo-skills"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/python"

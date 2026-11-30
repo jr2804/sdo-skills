@@ -13,16 +13,25 @@ Kept compact — agents hallucinate less when they know where definitions live.
 
 | What                   | Where                                                           | Key names                                       |
 | ---------------------- | --------------------------------------------------------------- | ----------------------------------------------- |
+| Skill tree             | `skills/{common,etsi,3gpp,itut}/<skill-id>/`                    | `SKILL.md`, `references/`, `assets/`, `scripts/` |
+| Skill rules            | `skills/AGENTS.md`                                              | anatomy, layer contract, 8 KiB budget            |
+| Skill validator        | `scripts/lint_skills.py`                                        | `mise run lint:skills`                          |
+| Skill backlog          | `docs/skills/backlog.md`                                        | merge map, target IDs                           |
 | Package source root    | `src/sdo_skills/`  | `__init__.py`, `__about__.py` (version)         |
 | Test suite             | `tests/`                                                        | `test_*.py`, `conftest.py`                      |
 | Project metadata       | `pyproject.toml`                                                | `[project]`, `[tool.pytest.ini_options]`        |
 | Linter/formatter       | `ruff.toml`                                                     | Ruff rule selection, line length                |
+| Structural sorter      | `.config/pyreorder.toml`                                         | `sections`, `strategies`, `hoist_inline_imports` |
 | Type checker           | `ty.toml`                                                       | ty strictness                                   |
 | Markdown linter        | `.config/rumdl.toml`                                            | `line-length`, `flavor`, disabled rules         |
-| Tool guidance          | `TOOLS.md`                                                      | Preferred diff tool for supported files         |
 | mise tasks             | `.config/mise/config.toml` + `.config/mise/conf.d/*.toml`       | `[tasks.dev]`, `[tasks.test]`, ...              |
 | Copier answers         | `.copier-answers.yml`                                           | Template version + answers (regenerated)        |
 | Pre-commit config      | `.pre-commit-config.yaml`                                       | Hook list                                       |
+
+## Subdirectory
+
+If this file grows past its size budget, split detail into
+`.agents/files/<name>.md` — every file there MUST be listed above.
 
 ## Naming conventions
 
