@@ -9,6 +9,9 @@ Routine history lives in git; only record what is costly to rediscover.
 | Date       | Decision   | Rationale | Git ref           |
 | ---------- | ---------- | --------- | ----------------- |
 | 2026-11-06 | Adopted the `agents-scaffold` DOX framework as the state-file layout: added `.agents/TOOLS.md`, split `POLICIES.md` into `.agents/policies/` detail files, tracked `/.agents/<topic>/` subdirectories in `.gitignore` | Keeps `AGENTS.md` lean and gives tooling an owned home; the 120-line state-file budget forced the split rather than growing `POLICIES.md` | `agents-scaffold@b495205` |
+| 2026-11-30 | Updated from copier-uv-plus template 2026.10.3 → 2026.11.11 (556b01d): `bump` task (uv-bump), node/bun no longer mise-activated, CI action bumps, root `TOOLS.md` (OmniDiff) | Degraded-merge conflicts were verified no-op (old render == new render), so ours was kept; a null `repo_url` answer had blocked every update and was recorded properly first | `3229761`, `de347e2` |
+| 2026-11-30 | Replaced the consolidation backlog page with the beads issue tracker (`sdosk-*`); the open items were migrated | Backlogs must not live in docs — issues belong in the tracker | `cf6e1e6`, `3153d05` |
+| 2026-11-30 | Releases are CalVer (`vYYYY.MM.DD[.MICRO]`), shipping the whole repo plus a `skills-<version>.zip` bundle; the semver `v0.2.0` tag was deleted | Date scheme fits the skills cadence; the zip serves consumers without git | `d494115` |
 
 ## Record
 
