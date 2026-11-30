@@ -2,18 +2,20 @@
 title: Contributing
 ---
 
-## Contributing
+# Contributing
 
 Contributions are welcome! Here's how you can help.
 
-### Development Setup
+## Development Setup
 
 ```bash
-# Clone the repository (replace <repo-url> with your fork)
-git clone <repo-url>.git
+# Clone the repository
+git clone https://github.com/jr2804/sdo-skills.git
 cd sdo-skills
 
-# Install the pinned tool versions (node, bun, ruff, ty, rumdl, pyreorder, ...)
+# Install the pinned tool versions (ruff, ty, rumdl, pyreorder, ...).
+# Node.js and Bun are expected on PATH; add them to mise.local.toml or run
+# `mise use -g node` / `mise use -g bun` if you want mise to manage them.
 # then sync the dev dependencies declared in pyproject.toml.
 # (mise install is the mise command that installs the tool versions in
 # .config/mise/config.toml; it is NOT a task — `mise dev` is the task that
@@ -23,34 +25,29 @@ uv sync --dev
 # or: mise dev    # composite task that runs `uv sync -U --dev --all-extras --all-groups`
 ```
 
-### Running Tests
+## Running Tests
 
 ```bash
 mise test          # pytest with coverage
 ```
 
-### Code Quality
+## Code Quality
 
 ```bash
 # The single command a contributor should run before opening a PR:
-mise all           # runs test, lint, lint:skills, sort, spell, format, format-md, docs
+mise all           # runs test, lint, spell, format, format-md, docs
 
 # Individual steps (use these while iterating):
 mise lint          # ruff check --fix
-mise lint:skills   # skill structure, frontmatter, references, size budget
-mise sort          # structural order of the modules (pyreorder check)
 mise spell         # codespell
 mise typecheck     # static type check (ty)
 mise format        # ruff format + ruff check --select I + pyreorder run
 mise format-md     # rumdl over Markdown
+mise bump          # uv-bump, then uv sync -U --dev --all-extras --all-groups
 mise docs          # build the Zensical documentation
 ```
 
-Imports live at the top of every module, in the tests as well. `ruff` rejects
-inline imports (`PLC0415`) and `mise sort` fails when the module order is
-wrong, so `pyreorder` is the single source of truth for the layout of a file.
-
-### Pull Requests
+## Pull Requests
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)

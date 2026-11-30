@@ -45,39 +45,34 @@ uv.lock
 /tmp
 /temp
 
-# Copier answers are tracked: `copier update` needs the recorded template
-# version and answers to apply template changes.
+# Copier answers (regenerated on update)
+.copier-answers.yml
 
-# MCP / coding assistant directories
-.vscode
-opencode.json
-.opencode
 
 # Skills lock file
 skills-lock.json
 
-# Local tool directories
+# Local tool / MCP / coding assistant directories
 .repowise/
 .grepai/
 .mcp.json
 opencode.json
+opencode.jsonc
 mcporter.json
+
+.pi/
+.codex/
+.claude/
+.vscode/
+.opencode/
 
 # .agents/ DOX files — track .md and history/, ignore everything else tools may drop
 /.agents/*
 !/.agents/*.md
 !/.agents/history/
 !/.agents/history/**
-!/.agents/files/
-!/.agents/files/**
-!/.agents/policies/
-!/.agents/policies/**
-!/.agents/tools/
-!/.agents/tools/**
-!/.agents/maintenance/
-!/.agents/maintenance/**
 # Implementation plans — mutable working artifacts, never committed
 /.agents/plans/
 
-# custom/local/misc. files
+# Local mise tool pins (for example node/bun) and dev-feature tools
 mise.local.toml

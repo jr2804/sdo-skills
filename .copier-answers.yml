@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier
-_commit: 2026.10.3
+_commit: 2026.11.11
 _src_path: https://codeberg.org/jr2804/copier-uv-plus.git
 project_title: SDO Skills
 project_slug: sdo-skills
@@ -21,4 +21,4 @@ include_format_tasks: True
 include_lint_tasks: True
 include_quality_tasks: True
 include_mcp_tasks: False
-feature_groups: slop,codebase,dev,tracking,general,rust,coding,docs
+feature_groups: codebase,dev,docs,general,rust,slop,tracking,coding

@@ -1,8 +1,6 @@
 
 unsafe-fixes = true
-# The skills/ tree holds skill content that is vendored from other
-# repositories. It is checked by scripts/lint_skills.py, not by ruff.
-exclude = [".venv", ".tmp", "build", "dist", "__pypackages__", "skills"]
+exclude = [".venv", ".tmp", "build", "dist", "__pypackages__"]
 target-version = "py313"
 line-length = 160
 
@@ -57,23 +55,13 @@ ignore = [
     "ANN401",
     "PLR0912",  # too-many-branches
     "PLR0913",
-    "PLR0917",  # too-many-positional-arguments
     "PLR2004", # magic value used in comparison
     "PT028",   # test function parameter has default argument
 ]
 
 [lint.per-file-ignores]
-# Tests use pytest fixtures and monkeypatching on purpose. They do not use
-# inline imports: every import sits at the top of the module, like everywhere
-# else in this repository.
-"tests/**/*.py" = [
-    "S101",    # assert statements
-    "S108",    # hardcoded temporary directory
-    "ANN001",  # missing type annotation for a function argument
-    "ANN201",  # missing return type for a public function
-    "ANN202",  # missing return type for a private function
-    "PLR6301", # no self use
-]
+# Use of assert statements in tests is pytest default behavior
+"tests/**/*.py" = ["S101"]
 
 [lint.pylint]
 max-locals = 20
@@ -87,5 +75,3 @@ docstring-code-line-length = 160
 
 [lint.isort]
 known-first-party = ["sdo_skills"]
-# Keep "import x as y" on the same line as the rest of its import block.
-combine-as-imports = true
