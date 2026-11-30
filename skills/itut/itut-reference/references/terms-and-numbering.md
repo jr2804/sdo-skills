@@ -7,6 +7,7 @@ in this Recommendation" -- use **pseudo-subclause** formatting:
 
 - They are numbered like subclauses (3.1.1, 3.1.2, ...) but are **not**
   heading paragraphs and do **not** appear in the table of contents.
+
 - Each term is a single paragraph in the pattern
 
   ```text
@@ -16,6 +17,7 @@ in this Recommendation" -- use **pseudo-subclause** formatting:
 - The number prefix (`3.1.N`) and the term name are **bold**; a **tab**
   separates the number from the term name; the term name ends with a
   **colon and space**, followed by the definition text (not bold).
+
 - The paragraph uses the body-text style with a manually set tab stop at
   1.5 cm (851 twips) -- that tab stop is not part of the default `Normal`
   style in the ITU-T template.

@@ -41,12 +41,14 @@ Always drive a revision through the portal - never edit the previous cover
 sheet by hand.
 
 1. Create the new document on the 3GU portal with the document type **CR**.
+
 2. Set the **Is revision of:** field to the TDoc number of the version being
    revised, for example `S4-261186`. This single field does the work: the
    portal fills in the CR number, the incremented CR revision number, the
    meeting reference and the document properties, and keeps the link to the
    predecessor (the TDoc metadata field is `is_revision_of`, see
    `3gpp-tdocs`).
+
 3. Open the template generator for the new TDoc and download the cover
    sheet. **Always start from this page** - it is the recommended
    starting point for every revision, because the downloaded file already
@@ -62,8 +64,10 @@ sheet by hand.
    it to the project's working file name
    (`S4-261945 - <title>.docx`) before editing, and keep the generated file
    until the document is uploaded, so the manual change stays reviewable.
+
 4. Add the one thing the generator does not cover: the *revision of* marker
    on the second line of the cover page (next section).
+
 5. Bring the CR body across from the version being revised. The generator
    returns the cover sheet plus an empty body skeleton (`==============First
    change==============` placeholders), so the tracked changes and the
@@ -71,6 +75,7 @@ sheet by hand.
    predecessor file and replace only its cover page, or copy the body in.
    The revised TDoc should then differ from its predecessor on the cover
    page alone.
+
 6. Upload the document to the portal.
 
 Because the portal fills the cover sheet from the version named in **Is
