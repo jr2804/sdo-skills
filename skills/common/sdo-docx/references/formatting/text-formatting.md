@@ -34,6 +34,10 @@
   cited document number), match or rewrite both encodings. When
   inserting fresh text, the plain U+2011 character in `<w:t>` is the
   simpler, safe form.
+- Per-SDO conventions add cases: in ITU-T citation text, the hyphen
+  inside `ITU-T` / `b-ITU-T` and the space before the Recommendation
+  number are non-breaking (`sdo-drafting`,
+  `references/itut/citations.md`).
 
 ## Alignment
 

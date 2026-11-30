@@ -246,3 +246,7 @@ Format: `Recommendation ITU-T X.613 (1992) | ISO/IEC 10588:1993, Information tec
 
 Format: `[ITU-T X.613]` for ITU-T-only references.
 For common text: use dual notation as above.
+
+In document text, keep every citation on one line: the hyphen inside
+`ITU-T` / `b-ITU-T` and the space before the number are non-breaking --
+see `sdo-drafting`, `references/itut/citations.md`.

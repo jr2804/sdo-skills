@@ -24,7 +24,8 @@
   hard-coded plain-text reference numbers.
 - The content of `<citation text>` is SDO-specific -- see the per-SDO
   drafting skill (`sdo-drafting`, `references/<sdo>/`) for the citation
-  text pattern.
+  text pattern (ITU-T: non-breaking hyphen inside `ITU-T`, non-breaking
+  space before the number -- `references/itut/citations.md`).
 - See `sdo-docx` for officecli field-code and bookmark injection.
 
 ## Ordering and completeness

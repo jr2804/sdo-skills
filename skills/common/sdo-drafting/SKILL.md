@@ -50,7 +50,7 @@ Upstream refresh for the ETSI skeletons:
 |---|---|---|---|
 | ETSI | `references/etsi/structure.md` | `references/etsi/style-map.md` | `references/etsi/drafting-rules.md` (ETSI Drafting Rules extract) |
 | 3GPP | `references/3gpp/tdoc.md` | `references/3gpp/style-map.md` | `references/3gpp/frontmatter.md`, `references/3gpp/template-substitution.md`, `references/3gpp/revision-workflow.md` |
-| ITU-T | `references/itut/structure.md` | `references/itut/style-map.md` | `references/itut/equations.md`, `references/itut/terms.md`, `references/itut/numbering.md` |
+| ITU-T | `references/itut/structure.md` | `references/itut/style-map.md` | `references/itut/equations.md`, `references/itut/terms.md`, `references/itut/numbering.md`, `references/itut/citations.md` |
 
 ## Rules that hold everywhere
 
@@ -67,7 +67,8 @@ Upstream refresh for the ETSI skeletons:
 - ITU-T deviates from the generic rules in three places: equation structure
   (`references/itut/equations.md`), term paragraphs in clause 3
   (`references/itut/terms.md`) and per-clause table/figure counters
-  (`references/itut/numbering.md`). Read them before editing an ITU-T file.
+  (`references/itut/numbering.md`); it adds citation-text rules in
+  `references/itut/citations.md`. Read them before editing an ITU-T file.
 
 ## Cross-references
 
