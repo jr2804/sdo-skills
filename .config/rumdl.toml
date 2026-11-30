@@ -55,6 +55,7 @@ flavor = "gfm"
 # frontmatter, the references, the cross-references and the size budget.
 [per-file-ignores]
 "skills/**/*.md" = ["MD013"]
+".beads/**/*.md" = ["MD013"]
 
 # [MD003]
 # style = "atx"  # Heading style (atx, atx_closed, setext)
