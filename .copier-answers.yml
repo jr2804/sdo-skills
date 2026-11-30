@@ -7,7 +7,7 @@ package_slug: sdo_skills
 author: Jan.Reimes
 author_email: jan.reimes@head-acoustics.com
 description: Portable agent skills for writing standards contributions and deliverables (ETSI, 3GPP, ITU-T)
-repo_url: 
+repo_url: https://github.com/jr2804/sdo-skills
 license: MIT
 python_version: 3.13
 layout: src
