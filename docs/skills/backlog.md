@@ -162,13 +162,15 @@ Three rules that kept the merge safe:
 
 ## Completed
 
-- **Writer repository** - [jr2804/opencode-sdo-writer](https://github.com/jr2804/opencode-sdo-writer):
-  one agent, three profiles (`etsi`, `3gpp`, `itut`), an install CLI and a
-  `vendor.lock` that pins this repository at a tag.
-- **Install path** - `opencode-sdo-writer init --profile etsi` copies the skill
-  directories into `~/.config/opencode/skills/`, writes the agent into
-  `~/.config/opencode/agents/` and records a manifest, so `update` and
-  `uninstall` know what belongs to the package.
+- **Writer repository** - the three profiles (`etsi`, `3gpp`, `itut`) first lived
+  in `jr2804/opencode-sdo-writer`, an install CLI with a `vendor.lock` pinning
+  this repository at a tag. It became
+  [jr2804/sdo-skills-mcp](https://github.com/jr2804/sdo-skills-mcp), which serves
+  this tree live over MCP; the install CLI was retired.
+- **Install path** - this tree is a regular skills catalog: `npx skills add
+  jr2804/sdo-skills` installs skills into an agent directory, and
+  `sdo-skills-mcp serve --profile <etsi|3gpp|itut> --root <checkout>/skills`
+  serves them without copying.
 - **Routing evals** - `evals/routing.json`: 42 requests with the expected
   skill. The linter fails when a case names a skill that does not exist and
   warns when a skill of the tree is not expected by any case.

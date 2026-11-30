@@ -45,7 +45,7 @@ invocation** — this table only records why they matter here.
 | -------------------- | ---------------------------------------------- |
 | `officecli`          | Docx/xlsx/pptx inspection and generation       |
 | `etsi-portal-tool`   | ETSI portal access and TDoc operations         |
-| `opencode-sdo-writer`| Wires skills into a consumer project           |
+| `sdo-skills-mcp`      | Serves this tree over MCP by profile               |
 
 ## MCP servers
 

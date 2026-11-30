@@ -18,10 +18,11 @@ numbering. The skills follow the Agent Skills convention (`SKILL.md` plus
 `references/`, `assets/`, `scripts/`), so they work in OpenCode and in any other
 host that reads that layout.
 
-This repository is the **source of truth for skill text**. Tooling that talks to
-portals (`etsi-portal-tool`), generates documents (`officecli`) or wires skills
-into a project (`opencode-sdo-writer`) lives elsewhere and is consumed as a
-dependency.
+This repository is the **source of truth for skill text**: a regular skills
+repository with no installer of its own. Tooling that talks to portals
+(`etsi-portal-tool`), generates documents (`officecli`) or serves this tree over
+MCP ([`sdo-skills-mcp`](https://github.com/jr2804/sdo-skills-mcp)) lives
+elsewhere and is consumed as a dependency.
 
 ## Layers
 
@@ -66,18 +67,31 @@ the convention.
 
 ## Using the skills
 
-The packaged route is the writer repository, which vendors a pinned snapshot of
-this tree and writes the skills into an OpenCode configuration directory:
+The tree is a plain skills catalog, `skills/<layer>/<skill>/SKILL.md`, so any
+installer that follows the Agent Skills convention can read it. For example
+[`npx skills`](https://github.com/vercel-labs/skills) discovers the layout
+without extra flags:
 
 ```bash
-uvx --from "git+https://github.com/jr2804/opencode-sdo-writer" opencode-sdo-writer init --profile etsi
+npx skills add jr2804/sdo-skills
 ```
 
-That installs the `sdo-writer` agent and the common plus ETSI layers into
-`~/.config/opencode/`, and records a manifest so that `update` and `uninstall`
-know what belongs to the package.
+That links (or, with `--copy`, copies) the selected skills into the agent's
+skills directory; choose the skills of the layers a project needs.
 
-Point a consumer project at the layers it needs instead, when the checkout is
+[`sdo-skills-mcp`](https://github.com/jr2804/sdo-skills-mcp) serves the same
+checkout live over MCP instead - one server per writer profile, nothing copied,
+so an update is a `git pull`. Register it in the host's MCP configuration and
+point it at this tree:
+
+```bash
+uvx --from "git+https://github.com/jr2804/sdo-skills-mcp" sdo-skills-mcp serve --profile 3gpp --root path/to/sdo-skills/skills
+```
+
+The `3gpp` and `itut` profiles need this tree alone; `etsi` also needs a root
+that provides `etsi-portal-tool` (see the sdo-skills-mcp README).
+
+Point an OpenCode project at the layers it needs instead, when the checkout is
 already there:
 
 ```jsonc
@@ -108,7 +122,7 @@ sdo-skills/
   skills/                 # the product: layered skill tree
     common/  etsi/  3gpp/  itut/
   evals/                  # routing cases (prompt -> expected skill)
-  src/sdo_skills/         # package: install, validate, vendor skills
+  src/sdo_skills/         # package metadata; the linter lives in scripts/
   scripts/                # lint_skills.py and friends
   docs/                   # Zensical site, design notes, backlog
   tests/                  # test suite

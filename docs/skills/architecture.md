@@ -6,14 +6,14 @@ for editing it live in `skills/AGENTS.md`; the open work lives in
 
 ## What this repository is
 
-A **content** repository: portable agent skills plus thin tooling that installs,
-validates and vendors them. No protocol logic, no portal client, no document
-engine - those are separate repositories with their own release cadence.
+A **content** repository: portable agent skills plus thin tooling that validates
+them. No protocol logic, no portal client, no document engine, no installer -
+those are separate repositories with their own release cadence.
 
 ```text
 sdo-skills                     this repo: skill text (source of truth)
    |
-   +-- opencode-sdo-writer     plugin + config profiles (ETSI / 3GPP / ITU-T writers)
+   +-- sdo-skills-mcp         MCP server serving this tree by profile (etsi / 3gpp / itut)
    |      |
    |      +-- <writer project> consumer repo: config, paper trail, deliverables
    |
@@ -22,8 +22,10 @@ sdo-skills                     this repo: skill text (source of truth)
 ```
 
 Tools are **dependencies**, not vendored copies: consumers enable a tool through
-their MCP configuration and set a version constraint. Skills are **vendored**:
-consumers pull skill directories in so the agent reads them from its own tree.
+their MCP configuration and set a version constraint. Skills are **pulled, never
+pushed**: a consumer either installs skill directories into its own tree
+(`npx skills add`, OpenCode `skills.sources`) or reads them live from a checkout
+over MCP (`sdo-skills-mcp`).
 
 ## Why path-listing instead of submodules or skill packs
 
@@ -103,5 +105,6 @@ errors and zero warnings.
 ## Not decided yet
 
 - Generated skill catalog page (from frontmatter) versus hand-written README tables.
-- Vendoring CLI: `sdo-skills sync --profile etsi --target <repo>`.
+- Vendoring CLI (`sdo-skills sync --profile etsi --target <repo>`): superseded by
+  `sdo-skills-mcp`, which serves the tree live instead of copying it.
 - Evaluation harness: does a profile actually improve a drafted contribution?
