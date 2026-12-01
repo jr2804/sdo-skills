@@ -149,12 +149,10 @@ _Always-injected_ — keep minimal. Everything else → `.agents/` files.
   `uv run pytest tests/test_package.py --no-cov` (add `-k <name>` to narrow
   further) and `mise run test` for the real gate.
 - **Releases are CalVer:** tag `vYYYY.MM.DD` (append `.MICRO` only for
-  same-day re-releases, e.g. `v2026.11.30.2`); there is no static version to
-  bump (`uv-dynamic-versioning`, fallback `0.0.0`). Pushing a `v*` tag
-  triggers `.github/workflows/release.yml` (`uv build` + GitHub release with
-  generated notes). A release ships the whole repository — consumers treat the
-  checkout as the source of truth; the workflow additionally bundles `skills/`
-  as `skills-<version>.zip` for consumers that only want the skill tree.
+  same-day re-releases, e.g. `v2026.11.30.2`). Pushing a `v*` tag triggers
+  `.github/workflows/release.yml`: a GitHub release with generated notes and
+  the `skills/` tree bundled as `skills-<version>.zip` — no Python package is
+  published (the checkout stays the source of truth for consumers).
 - **Run `mise run lint:skills` after touching `skills/`, and `mise run all`
   before pushing.** `mise run all` includes `format` (it may rewrite files) but
   not `typecheck` — run `mise run typecheck` yourself on Python changes.
