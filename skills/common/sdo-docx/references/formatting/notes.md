@@ -21,6 +21,9 @@
   (see `sdo-docx` for officecli tab-run injection).
 - Do not use manual formatting (bold, italic, font size) for note text --
   rely on the style definition.
+- The `NOTE&#160;N:\t<text>` label form is the 3GPP/ETSI convention.
+  ITU-T Recommendations use `NOTE&#160;N – <text>` (en-dash, no tab run)
+  -- see `sdo-drafting/references/itut/style-map.md`.
 
 ## Content rules
 

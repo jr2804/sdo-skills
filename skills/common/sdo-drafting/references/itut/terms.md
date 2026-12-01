@@ -89,6 +89,8 @@ officeli raw-set <doc> /document \
 
 A `Note`-style paragraph that belongs to a term (e.g., clarifying a
 definition) stays after the term paragraph with style `Note`. These are
-not pseudo-subclauses — use the standard note formatting convention.
+not pseudo-subclauses — use the standard note formatting convention
+(`NOTE&#160;N – <text>` with style `Note`; see
+`references/itut/style-map.md` → NOTE paragraphs).
 
 ______________________________________________________________________

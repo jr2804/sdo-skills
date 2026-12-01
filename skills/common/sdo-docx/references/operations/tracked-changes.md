@@ -270,3 +270,33 @@ automatically skip deleted content — no special filtering needed.
 (e.g. `<w:t>ITU-T P.56</w:t>`) still appears in the `<w:t>` stream and
 would re-match a tag pattern scan. Guard against double-replacement by
 checking `' REF REF_' in pxml` before scanning for tags to replace.
+
+______________________________________________________________________
+
+## Tracked style changes: `<w:pPrChange>`
+
+Fixing a mis-styled paragraph with Track Changes wraps the OLD paragraph
+properties in `<w:pPrChange>` inside the new `<w:pPr>`:
+
+```xml
+<w:p>
+  <w:pPr>
+    <w:pStyle w:val="Note"/>
+    <w:pPrChange w:id="1870" w:author="Reimes, Jan" w:date="2026-12-01T10:00:00Z">
+      <w:pPr>
+        <w:jc w:val="both"/>
+      </w:pPr>
+    </w:pPrChange>
+  </w:pPr>
+  <w:r><w:t>NOTE 1 – An example note corrected to the Note style.</w:t></w:r>
+</w:p>
+```
+
+The visible `<w:pPr>` carries the corrected formatting; the inner
+`<w:pPr>` records what was there before.
+
+**Schema guardrail:** the inner `<w:pPr>` uses `CT_PPrBase` and must NOT
+contain `<w:rPr>`, a nested `<w:pPrChange>`, or `<w:sectPr>`. When
+copying the old properties, strip those three elements. `officecli
+validate` may not flag the extra elements, but Word reports the part as
+corrupt.

@@ -31,6 +31,23 @@ formatting rules from `sdo-docx`.
 | `bibliography-heading` | `Appendix_No & title` | Bibliography clause heading (same style as appendix) |
 | `code-text` | `Macro Text` | officecli styleId: `MacroText` |
 
+## NOTE paragraphs
+
+Every `NOTE` paragraph uses the `Note` style (`note-main` → `Note`) --
+never `Normal` with a direct justification override.
+
+- **Never clone `<w:pPr>` from an unverified source note.** Upstream
+  drafts often carry notes styled `Normal` + direct
+  `<w:jc w:val="both"/>` ("Justified"). Cloning that `<w:pPr>` silently
+  reproduces the mis-styling. Before reusing a note paragraph, read its
+  `w:pStyle`; if it is not `Note`, rebuild the paragraph:
+  `<w:pStyle w:val="Note"/>` and no direct `<w:jc>`.
+- **Label format (ITU-T):** `NOTE – <text>`; when numbered,
+  `NOTE&#160;N – <text>` -- NOTE, non-breaking space, number, space,
+  en-dash (U+2013), space. No colon, no tab run. This is the ITU-T
+  counterpart to the 3GPP/ETSI `NOTE&#160;N:\t<text>` form in
+  `sdo-docx/references/formatting/notes.md`.
+
 Additional ITU-T-specific styles (no abstract equivalent):
 
 | Style ID | Purpose |
