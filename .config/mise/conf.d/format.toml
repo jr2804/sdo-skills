@@ -13,3 +13,7 @@ run = "pyreorder check src/ tests/ scripts/ --config .config/pyreorder.toml"
 [tasks.format-md]
 description = "Lint and reformat Markdown files with rumdl"
 run = "rumdl fmt --config .config/rumdl.toml src/ docs/ tests/ ./"
+
+[tasks."lint:md"]
+description = "Check Markdown formatting without rewriting (rumdl)"
+run = "rumdl check --config .config/rumdl.toml src/ docs/ tests/ ./"
