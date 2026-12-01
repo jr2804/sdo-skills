@@ -31,7 +31,7 @@ If this file grows past its size budget, split detail into
 | `pytest`    | Every code change                            | `mise test` — 100 % coverage gate                               |
 | `zensical`  | Verifying `docs/` renders                    | `mise docs` builds the site                                     |
 | `copier`    | Pulling upstream template changes            | `copier update`; answers in `.copier-answers.yml`               |
-| `bd`        | Issue tracking (open work, decisions to do)  | beads tracker, state in `.beads/`; `bd list`, `bd create`       |
+| `bd`        | Issue tracking (open work, decisions to do)  | beads tracker, state in `.beads/`; `bd list`, `bd create`; not on PATH in every shell — fall back to `mise x github:gastownhall/beads -- bd` |
 | `pre-commit`| Commit hygiene (not on PATH here)            | `pre-commit run --all-files`; hooks in `.pre-commit-config.yaml` |
 | `ripgrep`+`tree-cli` | Orientation                          | `rg --files \| tree-cli --fromfile` for a live tree view        |
 | `node`/`bun`| JS tooling pulled on demand                 | `bun x …` for MCP servers and skill installers                  |
