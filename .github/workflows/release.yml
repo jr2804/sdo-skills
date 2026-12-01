@@ -48,6 +48,7 @@ jobs:
 
     - name: Bundle skills tree
       run: |
+        rm -f dist/.gitignore
         zip -r "skills-${GITHUB_REF_NAME#v}.zip" skills
         mv "skills-${GITHUB_REF_NAME#v}.zip" dist/
 
