@@ -289,6 +289,12 @@
       "prompt": "Who reviews the CRs of a 3GPP specification before the working group agrees them?",
       "expected_skills": ["3gpp-working-groups"],
       "note": "Specification rapporteur duties."
+    },
+    {
+      "id": 49,
+      "prompt": "I am drafting a contribution for the next ITU-T SG20 meeting - where do I download the right template, and why not reuse the SG12 one?",
+      "expected_skills": ["itut-contributions", "sdo-drafting"],
+      "note": "Templates are study-group specific and taken from the ITU-T templates page; the contribution rules own which template applies."
     }
   ]
 }

@@ -5,40 +5,66 @@ officecli batch patterns for ITU-T documents.
 
 ## Assets
 
-- `assets/itut/template.docx` -- canonical ITU-T contribution Word template with
-  all required styles and header structure (9-row header table, abstract
-  table, running header, footer). Copy or use as reference when starting a
-  new contribution. This is a user-provided template carrying ITU-T branding,
-  predefined styles, and placeholder content. Do **not** modify the original;
-  always work on a copy.
-- `assets/itut/itu-t-sg12-contribution-template.docx` -- downloaded official ITU-T
-  contribution template (SG12 example) for reproducible offline use.
+- `assets/itut/template.docx` -- the SG12 DDP template with project edits on
+  top: ITU-T branding, the 9-row header table, abstract table, running header
+  and footer, plus worked content. Use it for SG12 contributions and as the
+  structural reference for other groups; for any other study group start from
+  that group's DDP template (see below). Do **not** modify the original; always
+  work on a copy.
+- `assets/itut/itu-t-sg12-contribution-template.docx` -- the unmodified SG12
+  DDP template as downloaded, for reproducible offline use and clean-style
+  baselines.
 - `assets/itut/itu-t-sg12-liaison-statement-template.docx` -- downloaded official ITU-T
-  Liaison Statement template (SG12 example) for drafting outgoing LS documents.
+  Liaison Statement template (not study-group specific) for drafting outgoing LS documents.
 - `itut-reference/assets/itu-t-recommendation-skeleton.docx` --
   downloaded official ITU-T Recommendation skeleton for style-baseline checks.
 
 ## Canonical ITU-T template sources (online)
 
-These are the upstream sources for the downloaded assets above:
+**Pick the template from the ITU-T templates page**, never from memory: it is
+the single index of every current template.
 
-- Contribution template (example SG12):
-  `https://www.itu.int/dms_pub/itu-t/oth/0A/0F/T0A0F00002F0012MSWE.docx`
-- Liaison Statement template (example SG12):
-  `https://www.itu.int/dms_pub/itu-t/oth/0A/0F/T0A0F00000B0006MSWE.docx`
-- New Recommendation skeleton (latest Word styles baseline):
-  `https://www.itu.int/en/ITU-T/studygroups/Documents/Doc-ITUT-Recs-Skelet.docx`
+- All ITU-T templates:
+  <https://www.itu.int/en/ITU-T/studygroups/Pages/templates.aspx>
+- How the templates are meant to be used:
+  <https://www.itu.int/en/ITU-T/studygroups/Pages/templates-info.aspx>
+
+The page hosts **one DDP template per study group** (TSAG, SG2, SG3, SG5,
+SG11, SG12, SG13, SG15, SG17, SG20, SG21). A contribution is posted in the
+*target* group's template, so download that group's file -- the vendored SG12
+copy does not stand in for another group.
+
+| Deliverable | Template on the page | Direct file |
+|---|---|---|
+| Contribution (DDP submission), SG12 | DDP template for SG12 | `https://www.itu.int/dms_pub/itu-t/oth/0A/0F/T0A0F00002F0012MSWE.docx` |
+| TD or other non-DDP submission | ITU-T basic template | `https://www.itu.int/dms_pub/itu-t/oth/0a/0f/T0A0F00000A0004MSWE.docx` |
+| Liaison Statement | ITU-T Liaison Statement template | `https://www.itu.int/dms_pub/itu-t/oth/0a/0f/T0A0F00000B0006MSWE.docx` |
+| Recommendation | Recommendation skeleton | `https://www.itu.int/en/ITU-T/studygroups/Documents/Doc-ITUT-Recs-Skelet.docx` |
+
+The same page also carries templates that are **not vendored here** -- download
+them when the deliverable calls for one: Supplement skeleton, ITU-T | ISO/IEC
+common text skeleton, Implementer's Guide, Technical Paper, Technical Report,
+Focus Group document, the A.1 / A.13 / A.25 work-item justification forms, and
+the new/revised Question text template. For an SG other than SG12, swap `0012`
+in the DDP file name for that SG's number -- but confirm the link on the page,
+since not every SG has a DDP template.
 
 ### Template selection rule
 
-- For **meeting contributions**: start from
-  `assets/itut/itu-t-sg12-contribution-template.docx`.
-- For **outgoing Liaison Statements**: start from
-  `assets/itut/itu-t-sg12-liaison-statement-template.docx`.
-- For **Recommendation drafting or style refresh checks**: use
+- **Meeting contribution** to a given study group: start from that group's DDP
+  template taken from the page. The vendored
+  `assets/itut/itu-t-sg12-contribution-template.docx` is the SG12 file: use it
+  for SG12, and only as a structural reference for other groups.
+- **TD or other non-DDP submission**: start from the ITU-T basic template.
+- **Outgoing Liaison Statement**: start from
+  `assets/itut/itu-t-sg12-liaison-statement-template.docx` (the LS template is
+  not study-group specific; refresh from the page).
+- **Recommendation drafting or style refresh checks**: use
   `itut-reference/assets/itu-t-recommendation-skeleton.docx`
   to confirm style definitions (including appendix and bibliography headings).
-- Use the online URLs only to refresh these local files when needed.
+- Use the online links only to refresh the local files; all vendored copies were
+  re-checked against upstream on 2026-12-03 and still match (the Recommendation
+  skeleton differs only in regenerated custom-XML item IDs).
 
 ______________________________________________________________________
 

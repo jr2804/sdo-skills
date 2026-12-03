@@ -101,6 +101,12 @@ Upstream source URL (for refresh):
 
 - `https://www.itu.int/en/ITU-T/studygroups/Documents/Doc-ITUT-Recs-Skelet.docx`
 
+All ITU-T templates -- this skeleton, the DDP template per study group, the
+Supplement and common-text skeletons, Implementer's Guides, Technical Papers
+and Reports, and the work-item justification forms -- are indexed at
+<https://www.itu.int/en/ITU-T/studygroups/Pages/templates.aspx>. Download from
+there instead of reusing the wrong document type as a base.
+
 ### Subdivision numbering
 
 - Digits separated by periods: 1, 1.1, 1.1.1

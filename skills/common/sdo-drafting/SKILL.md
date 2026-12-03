@@ -39,10 +39,16 @@ rule lives in `references/<sdo>/`.
 |---|---|---|
 | ETSI | ETSI deliverable skeletons in `assets/etsi/` -- one `.docx` per deliverable type (TS, ES, EN, TR, EG, SR, GS, GR, hEN Directive, hEN Regulation), file names of the form `ETSI_<TYPE>_skeleton.docx` | Always start from the skeleton matching the deliverable type; the skeleton carries all required styles |
 | 3GPP | `assets/3gpp/Tdoc_Template.docx` | User-crafted TDoc template carrying the 3GPP styles (`B1`, `B2`, `NO`, `NW`, `TH`, `TAH`, `TF`, `EX`, `PL`); not tied to an official release cycle |
-| ITU-T | `assets/itut/template.docx`, `assets/itut/itu-t-sg12-contribution-template.docx`, `assets/itut/itu-t-sg12-liaison-statement-template.docx` | Contribution and Liaison Statement templates; the Recommendation skeleton stays with `itut-reference/assets/itu-t-recommendation-skeleton.docx` |
+| ITU-T | `assets/itut/template.docx`, `assets/itut/itu-t-sg12-contribution-template.docx`, `assets/itut/itu-t-sg12-liaison-statement-template.docx` | DDP contribution template (the vendored copy is SG12's -- other study groups download theirs) and Liaison Statement template; the Recommendation skeleton stays with `itut-reference/assets/itu-t-recommendation-skeleton.docx` |
 
 Upstream refresh for the ETSI skeletons:
 <https://portal.etsi.org/Services/editHelp/Standards-development/Drafting/Skeletons>
+
+ITU-T templates are study-group specific. Take the one matching the target
+group from the ITU-T templates page,
+<https://www.itu.int/en/ITU-T/studygroups/Pages/templates.aspx> -- the vendored
+SG12 copies are a fallback, not a substitute. Template-by-template table:
+`references/itut/structure.md`.
 
 ## Per-SDO references
 

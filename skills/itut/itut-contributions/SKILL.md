@@ -19,20 +19,33 @@ separate document types with different handling rules.
 
 ## Official template / portal sources
 
-Local artifacts (preferred for reproducible/offline use):
+**Download the template from the ITU-T templates page** whenever a new document
+is started:
 
-- `../sdo-drafting/assets/itut/itu-t-sg12-contribution-template.docx`
+- All ITU-T templates:
+  <https://www.itu.int/en/ITU-T/studygroups/Pages/templates.aspx>
 
-Upstream source URLs (for refresh):
+The page hosts one DDP template **per study group**; a contribution uses the
+template of the group it is submitted to. For TDs and other non-DDP submissions
+the page points to the ITU-T basic template. Do not reuse an SG12 copy for
+another study group.
 
-- Contribution template (example SG12):
+Local artifacts (offline/reproducible use -- SG12 and non-SG-specific only):
+
+- `../sdo-drafting/assets/itut/itu-t-sg12-contribution-template.docx` -- SG12
+  DDP template
+
+Upstream sources for refresh:
+
+- Contribution / DDP template (SG12 example):
   `https://www.itu.int/dms_pub/itu-t/oth/0A/0F/T0A0F00002F0012MSWE.docx`
-- TD portal entry point:
+- Basic template page (TDs and non-DDP submissions):
   `https://www.itu.int/oth/T0A0F00000A/en`
 
-Use the local Contribution template for regular pre-meeting submissions and
-use the TD portal entry point for TD-specific workflow orientation under
-chair/rapporteur/editor processes.
+Use the DDP template of the target study group for regular pre-meeting
+submissions, and the basic template for TDs and other non-DDP documents. TD
+workflow orientation under chair/rapporteur/editor processes follows the TD
+rules below.
 
 ## Contribution submission
 
