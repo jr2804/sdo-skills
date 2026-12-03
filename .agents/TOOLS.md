@@ -46,7 +46,7 @@ invocation** — this table only records why they matter here.
 | -------------------- | ---------------------------------------------- |
 | `officecli`          | Docx/xlsx/pptx inspection and generation       |
 | `etsi-portal-tool`   | ETSI portal access and TDoc operations         |
-| `sdo-skills-mcp`      | Serves this tree over MCP by profile               |
+| `skillsets-mcp`      | Serves this tree (or any skills repo) over MCP     |
 
 ## MCP servers
 

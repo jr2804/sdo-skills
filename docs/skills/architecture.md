@@ -13,7 +13,7 @@ those are separate repositories with their own release cadence.
 ```text
 sdo-skills                     this repo: skill text (source of truth)
    |
-   +-- sdo-skills-mcp         MCP server serving this tree by profile (etsi / 3gpp / itut)
+   +-- skillsets-mcp          MCP server serving this tree by profile (etsi / 3gpp / itut)
    |      |
    |      +-- <writer project> consumer repo: config, paper trail, deliverables
    |
@@ -25,7 +25,7 @@ Tools are **dependencies**, not vendored copies: consumers enable a tool through
 their MCP configuration and set a version constraint. Skills are **pulled, never
 pushed**: a consumer either installs skill directories into its own tree
 (`npx skills add`, OpenCode `skills.sources`) or reads them live from a checkout
-over MCP (`sdo-skills-mcp`).
+over MCP (`skillsets-mcp`).
 
 ## Why path-listing instead of submodules or skill packs
 
@@ -106,5 +106,5 @@ errors and zero warnings.
 
 - Generated skill catalog page (from frontmatter) versus hand-written README tables.
 - Vendoring CLI (`sdo-skills sync --profile etsi --target <repo>`): superseded by
-  `sdo-skills-mcp`, which serves the tree live instead of copying it.
+  `skillsets-mcp`, which serves the tree live instead of copying it.
 - Evaluation harness: does a profile actually improve a drafted contribution?

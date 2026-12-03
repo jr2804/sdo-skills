@@ -21,7 +21,7 @@ host that reads that layout.
 This repository is the **source of truth for skill text**: a regular skills
 repository with no installer of its own. Tooling that talks to portals
 (`etsi-portal-tool`), generates documents (`officecli`) or serves this tree over
-MCP ([`sdo-skills-mcp`](https://github.com/jr2804/sdo-skills-mcp)) lives
+MCP ([`skillsets-mcp`](https://github.com/jr2804/skillsets-mcp)) lives
 elsewhere and is consumed as a dependency.
 
 ## Layers
@@ -78,17 +78,34 @@ npx skills add jr2804/sdo-skills
 That links (or, with `--copy`, copies) the selected skills into the agent's
 skills directory; choose the skills of the layers a project needs.
 
-[`sdo-skills-mcp`](https://github.com/jr2804/sdo-skills-mcp) serves the same
-checkout live over MCP instead - one server per writer profile, nothing copied,
-so an update is a `git pull`. Register it in the host's MCP configuration and
-point it at this tree:
+[`skillsets-mcp`](https://github.com/jr2804/skillsets-mcp) serves the same
+checkout live over MCP instead — one server per profile, nothing copied, so an
+update is a `git pull`. It reads a configuration file that names groups of
+sources and the profiles that compose them:
 
-```bash
-uvx --from "git+https://github.com/jr2804/sdo-skills-mcp" sdo-skills-mcp serve --profile 3gpp --root path/to/sdo-skills/skills
+```toml
+[groups.common]
+sources = ["jr2804/sdo-skills/skills/common"]
+
+[groups.3gpp]
+sources = ["jr2804/sdo-skills/skills/3gpp"]
+
+[profiles.3gpp]
+title = "3GPP Writer"
+description = "The 3GPP standards-writing skills."
+groups = ["common", "3gpp"]
 ```
 
-The `3gpp` and `itut` profiles need this tree alone; `etsi` also needs a root
-that provides `etsi-portal-tool` (see the sdo-skills-mcp README).
+```bash
+uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync
+uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp serve --profile 3gpp
+```
+
+`sync` fetches the git sources into a cache and records the resolved commit;
+`serve` reads that cache and never fetches. The `3gpp` and `itut` profiles need
+this tree alone; an `etsi` profile also needs a source that provides
+`etsi-portal-tool` and `etsi-meeting-report` (an ETSI-internal repository) and
+should mark it `optional = true` elsewhere.
 
 Point an OpenCode project at the layers it needs instead, when the checkout is
 already there:
