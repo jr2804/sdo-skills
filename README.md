@@ -79,9 +79,10 @@ That links (or, with `--copy`, copies) the selected skills into the agent's
 skills directory; choose the skills of the layers a project needs.
 
 [`skillsets-mcp`](https://github.com/jr2804/skillsets-mcp) serves the same
-checkout live over MCP instead — one server per profile, nothing copied, so an
-update is a `git pull`. It reads a configuration file that names groups of
-sources and the profiles that compose them:
+checkout live over MCP instead — one server per skillset, nothing copied, so an
+update is a `git pull`. It reads configuration files that name groups of
+sources and a skillset that selects them (discovered like mise, or passed with
+`--config`):
 
 ```toml
 [groups.common]
@@ -90,20 +91,21 @@ sources = ["jr2804/sdo-skills/skills/common"]
 [groups.3gpp]
 sources = ["jr2804/sdo-skills/skills/3gpp"]
 
-[profiles.3gpp]
+[skillset]
+name = "3gpp"
 title = "3GPP Writer"
 description = "The 3GPP standards-writing skills."
 groups = ["common", "3gpp"]
 ```
 
 ```bash
-uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync
-uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp serve --profile 3gpp
+uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync --config 3gpp.toml
+uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp serve --config 3gpp.toml
 ```
 
 `sync` fetches the git sources into a cache and records the resolved commit;
-`serve` reads that cache and never fetches. The `3gpp` and `itut` profiles need
-this tree alone; an `etsi` profile also needs a source that provides
+`serve` reads that cache and never fetches. The `3gpp` and `itut` skillsets need
+this tree alone; an `etsi` skillset also needs a source that provides
 `etsi-portal-tool` and `etsi-meeting-report` (an ETSI-internal repository) and
 should mark it `optional = true` elsewhere.
 
