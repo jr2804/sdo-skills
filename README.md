@@ -99,14 +99,21 @@ groups = ["common", "3gpp"]
 ```
 
 Ready-made configurations for the three writer skillsets live in
-[`skillsets/`](skillsets): `etsi.toml`, `3gpp.toml` and `itut.toml`. They
-reference `jr2804/sdo-skills` by repository, so the same files work from any
-directory; `sync` fetches the sources into the cache once.
+[`skillsets/`](skillsets): `groups.toml` defines the groups once, and
+`etsi.toml`, `3gpp.toml` and `itut.toml` only declare their skillset. Pass the
+whole directory so the merge sees all of them, and name the skillset — `serve`
+refuses to guess when more than one is declared. The files reference
+`jr2804/sdo-skills` by repository, so they work from any directory after one
+`sync`.
 
 ```bash
-uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync --config skillsets/3gpp.toml
-uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp serve --config skillsets/3gpp.toml
+uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync --config skillsets
+uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp serve --config skillsets --skillset 3gpp
 ```
+
+`--skillset` is optional only when the configuration declares one skillset;
+with several, name one on every command. Being explicit costs nothing and keeps
+working when the directory later gains another skillset.
 
 `sync` fetches the git sources into a cache and records the resolved commit;
 `serve` reads that cache and never fetches. The `3gpp` and `itut` skillsets need
@@ -144,7 +151,7 @@ does not exist and warns when a skill of the tree is expected by no case.
 sdo-skills/
   skills/                 # the product: layered skill tree
     common/  etsi/  3gpp/  itut/
-  skillsets/             # ready-made skillsets-mcp configurations
+  skillsets/             # shared groups + ready-made skillset declarations
   evals/                  # routing cases (prompt -> expected skill)
   src/sdo_skills/         # package metadata; the linter lives in scripts/
   scripts/                # lint_skills.py and friends

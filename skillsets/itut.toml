@@ -1,13 +1,7 @@
-# The ITU-T writer skillset: the common and ITU-T layers of jr2804/sdo-skills.
-# Sources are repository references: sync once, then serve from anywhere.
+# The ITU-T writer skillset. The groups live in groups.toml; pass the whole
+# directory so the merge sees both files: --config skillsets --skillset itut
 
-[groups.common]
-sources = ["jr2804/sdo-skills/skills/common"]
-
-[groups.itut]
-sources = ["jr2804/sdo-skills/skills/itut"]
-
-[skillset]
-name = "itut"
+[skillsets.itut]
 title = "ITU-T Writer"
 description = "The ITU-T writing skills of jr2804/sdo-skills."
+groups = ["common", "itut"]

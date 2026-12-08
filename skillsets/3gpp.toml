@@ -1,13 +1,7 @@
-# The 3GPP writer skillset: the common and 3GPP layers of jr2804/sdo-skills.
-# Sources are repository references: sync once, then serve from anywhere.
+# The 3GPP writer skillset. The groups live in groups.toml; pass the whole
+# directory so the merge sees both files: --config skillsets --skillset 3gpp
 
-[groups.common]
-sources = ["jr2804/sdo-skills/skills/common"]
-
-[groups.3gpp]
-sources = ["jr2804/sdo-skills/skills/3gpp"]
-
-[skillset]
-name = "3gpp"
+[skillsets.3gpp]
 title = "3GPP Writer"
 description = "The 3GPP writing skills of jr2804/sdo-skills."
+groups = ["common", "3gpp"]

@@ -1,0 +1,18 @@
+# Group definitions shared by the writer skillsets. Each skillset file
+# selects the groups it needs; sources are repository references, so sync once,
+# then serve from anywhere.
+
+[groups.common]
+sources = ["jr2804/sdo-skills/skills/common"]
+
+[groups.etsi]
+sources = ["jr2804/sdo-skills/skills/etsi"]
+
+[groups.etsi-tools]
+sources = [{ path = "https://forge.etsi.org/rep/reimes/etsi-portal-tool", optional = true }]
+
+[groups.3gpp]
+sources = ["jr2804/sdo-skills/skills/3gpp"]
+
+[groups.itut]
+sources = ["jr2804/sdo-skills/skills/itut"]

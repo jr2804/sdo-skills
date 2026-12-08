@@ -1,17 +1,7 @@
-# The ETSI writer skillset: the common and ETSI layers of jr2804/sdo-skills,
-# plus the ETSI-internal tools repository (optional: only reachable inside ETSI).
-# Sources are repository references: sync once, then serve from anywhere.
+# The ETSI writer skillset. The groups live in groups.toml; pass the whole
+# directory so the merge sees both files: --config skillsets --skillset etsi
 
-[groups.common]
-sources = ["jr2804/sdo-skills/skills/common"]
-
-[groups.etsi]
-sources = ["jr2804/sdo-skills/skills/etsi"]
-
-[groups.etsi-tools]
-sources = [{ path = "https://forge.etsi.org/rep/reimes/etsi-portal-tool", optional = true }]
-
-[skillset]
-name = "etsi"
+[skillsets.etsi]
 title = "ETSI Writer"
 description = "The ETSI writing skills of jr2804/sdo-skills."
+groups = ["common", "etsi", "etsi-tools"]
