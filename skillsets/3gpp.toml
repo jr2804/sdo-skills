@@ -1,13 +1,13 @@
-# The 3GPP writer skillset: the common and 3GPP layers of this repository.
-# Sources are relative to the working directory, so run from the repository root.
+# The 3GPP writer skillset: the common and 3GPP layers of jr2804/sdo-skills.
+# Sources are repository references: sync once, then serve from anywhere.
 
 [groups.common]
-sources = ["./skills/common"]
+sources = ["jr2804/sdo-skills/skills/common"]
 
 [groups.3gpp]
-sources = ["./skills/3gpp"]
+sources = ["jr2804/sdo-skills/skills/3gpp"]
 
 [skillset]
 name = "3gpp"
 title = "3GPP Writer"
-description = "The 3GPP writing skills of this repository."
+description = "The 3GPP writing skills of jr2804/sdo-skills."

@@ -99,9 +99,9 @@ groups = ["common", "3gpp"]
 ```
 
 Ready-made configurations for the three writer skillsets live in
-[`skillsets/`](skillsets): `etsi.toml`, `3gpp.toml` and `itut.toml`. Their
-`./skills` sources are relative to the working directory, so run the commands
-from the repository root:
+[`skillsets/`](skillsets): `etsi.toml`, `3gpp.toml` and `itut.toml`. They
+reference `jr2804/sdo-skills` by repository, so the same files work from any
+directory; `sync` fetches the sources into the cache once.
 
 ```bash
 uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync --config skillsets/3gpp.toml

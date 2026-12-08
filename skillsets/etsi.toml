@@ -1,12 +1,12 @@
-# The ETSI writer skillset: the common and ETSI layers of this repository,
+# The ETSI writer skillset: the common and ETSI layers of jr2804/sdo-skills,
 # plus the ETSI-internal tools repository (optional: only reachable inside ETSI).
-# Sources are relative to the working directory, so run from the repository root.
+# Sources are repository references: sync once, then serve from anywhere.
 
 [groups.common]
-sources = ["./skills/common"]
+sources = ["jr2804/sdo-skills/skills/common"]
 
 [groups.etsi]
-sources = ["./skills/etsi"]
+sources = ["jr2804/sdo-skills/skills/etsi"]
 
 [groups.etsi-tools]
 sources = [{ path = "https://forge.etsi.org/rep/reimes/etsi-portal-tool", optional = true }]
@@ -14,4 +14,4 @@ sources = [{ path = "https://forge.etsi.org/rep/reimes/etsi-portal-tool", option
 [skillset]
 name = "etsi"
 title = "ETSI Writer"
-description = "The ETSI writing skills of this repository."
+description = "The ETSI writing skills of jr2804/sdo-skills."
