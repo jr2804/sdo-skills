@@ -1,0 +1,17 @@
+# The ETSI writer skillset: the common and ETSI layers of this repository,
+# plus the ETSI-internal tools repository (optional: only reachable inside ETSI).
+# Sources are relative to the working directory, so run from the repository root.
+
+[groups.common]
+sources = ["./skills/common"]
+
+[groups.etsi]
+sources = ["./skills/etsi"]
+
+[groups.etsi-tools]
+sources = [{ path = "https://forge.etsi.org/rep/reimes/etsi-portal-tool", optional = true }]
+
+[skillset]
+name = "etsi"
+title = "ETSI Writer"
+description = "The ETSI writing skills of this repository."

@@ -118,8 +118,8 @@ skills, and runtimes used during development.
 _Always-injected_ — keep minimal. Everything else → `.agents/` files.
 
 - **This is a skills repository first, a Python package second.** Prose in
-  `skills/` is the product; code in `src/sdo_skills/` exists to install, validate
-  and vendor skills. Never move skill content into Python.
+  `skills/` is the product; `src/sdo_skills/` holds only package metadata and the
+  skill linter lives in `scripts/`. Never move skill content into Python.
 - **`skills/` is the only source of truth for skill text.** Never edit a
   vendored copy inside a consumer project (`<consumer>/.agents/skills/`,
   `<consumer>/.opencode/skills/`) — fix the upstream tree and re-sync.

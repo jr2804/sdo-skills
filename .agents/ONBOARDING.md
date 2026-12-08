@@ -31,6 +31,7 @@ mise all        # full gate (see .agents/POLICIES.md → Verification)
 
 ## Layout
 
+- **`skillsets/`** — ready-made `skillsets-mcp` configurations (`etsi`, `3gpp`, `itut`)
 - **`src/sdo_skills/`** — primary package source (src layout)
 - **`tests/`** — pytest suite (100% coverage gate)
 - **`docs/`** — Zensical / MkDocs Material documentation

@@ -15,6 +15,7 @@ Kept compact — agents hallucinate less when they know where definitions live.
 | ---------------------- | --------------------------------------------------------------- | ----------------------------------------------- |
 | Skill tree             | `skills/{common,etsi,3gpp,itut}/<skill-id>/`                    | `SKILL.md`, `references/`, `assets/`, `scripts/` |
 | Skill rules            | `skills/AGENTS.md`                                              | anatomy, layer contract, 8 KiB budget            |
+| Skillset configs       | `skillsets/<name>.toml`                                         | `etsi`, `3gpp`, `itut` for `skillsets-mcp`       |
 | Skill validator        | `scripts/lint_skills.py`                                        | `mise run lint:skills`                          |
 | Issue tracker          | `bd` (beads), state in `.beads/`                                | `sdosk-*` issues, `bd list`                     |
 | Package source root    | `src/sdo_skills/`  | `__init__.py`, `__about__.py` (version)         |

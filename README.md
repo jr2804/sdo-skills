@@ -98,9 +98,14 @@ description = "The 3GPP standards-writing skills."
 groups = ["common", "3gpp"]
 ```
 
+Ready-made configurations for the three writer skillsets live in
+[`skillsets/`](skillsets): `etsi.toml`, `3gpp.toml` and `itut.toml`. Their
+`./skills` sources are relative to the working directory, so run the commands
+from the repository root:
+
 ```bash
-uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync --config 3gpp.toml
-uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp serve --config 3gpp.toml
+uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync --config skillsets/3gpp.toml
+uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp serve --config skillsets/3gpp.toml
 ```
 
 `sync` fetches the git sources into a cache and records the resolved commit;
@@ -139,6 +144,7 @@ does not exist and warns when a skill of the tree is expected by no case.
 sdo-skills/
   skills/                 # the product: layered skill tree
     common/  etsi/  3gpp/  itut/
+  skillsets/             # ready-made skillsets-mcp configurations
   evals/                  # routing cases (prompt -> expected skill)
   src/sdo_skills/         # package metadata; the linter lives in scripts/
   scripts/                # lint_skills.py and friends
