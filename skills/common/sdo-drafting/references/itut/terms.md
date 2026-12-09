@@ -2,6 +2,21 @@
 
 Pseudo-subclause term paragraphs, tab stops and tracked-change construction.
 
+## Content rules
+
+What a definition must say - check the ITU Terms and Definitions database,
+term + class + distinguishing characteristics, positive and non-circular,
+standalone, same part of speech - is owned by `itut-reference` ->
+`references/authors-guide.md` -> **Definitions (Annex B)**.
+
+Layout rules that change how a term is inserted:
+
+- Terms are in **alphabetical order** within 3.1 and 3.2 - insert at the
+  position the alphabet requires, and renumber the following terms.
+- A definition with several explanations separates them with **semicolons**.
+- The definition ends with a **period**; the term is bold, lower case, and
+  followed by a colon.
+
 ## Term formatting (clause 3 Definitions)
 
 Terms in clause 3 (both 3.1 "Terms defined elsewhere" and
@@ -79,7 +94,7 @@ elements:
 Replace the target paragraph via:
 
 ```text
-officeli raw-set <doc> /document \
+mise x github:iOfficeAI/OfficeCLI -- officecli raw-set <doc> /document \
   --xpath '//w:p[@w14:paraId="PARAID"]' \
   --action replace \
   --xml '<w:p>...</w:p>'
