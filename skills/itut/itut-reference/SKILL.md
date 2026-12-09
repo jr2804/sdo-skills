@@ -1,6 +1,6 @@
 ---
 name: itut-reference
-description: 'ITU-T organisation, roles and terminology, plus the structure, approval and amendment of ITU-T Recommendations. Use when the agent needs to know how ITU-T works (study groups, working parties, rapporteurs, Questions, WTSA/TSAG/TSB, meeting procedures), how a Recommendation is structured (clause order, annex conventions, terms, numbering), how it is approved (TAP/AAP), how amendments and corrigenda are handled, or how ITU-T | ISO/IEC common text works. Sources: Rec. ITU-T A.1 (09/2019) + Rules for presentation of ITU-T | ISO/IEC common text (2014).'
+description: 'ITU-T organisation, roles and terminology, plus the structure, approval and amendment of ITU-T Recommendations. Use when the agent needs to know how ITU-T works (study groups, working parties, rapporteurs, Questions, WTSA/TSAG/TSB, meeting procedures), how a Recommendation is structured (clause order, annex conventions, terms, numbering), how it is approved (TAP/AAP), how amendments and corrigenda are handled, or how ITU-T | ISO/IEC common text works. Sources: Rec. ITU-T A.1 (09/2019), Author's guide for drafting ITU-T Recommendations (06/2023), Rules for presentation of ITU-T | ISO/IEC common text (2014).'
 ---
 
 # ITU-T Reference
@@ -41,7 +41,7 @@ ITU-T | ISO/IEC common text (2014).
 | **Work item** | Assigned piece of work identifiable with a Question |
 | **Work programme** | List of work items owned by a study group |
 | **Recommendation** | The normative output; approved via TAP or AAP |
-| **Amendment** | Changes or additions to an already published Recommendation |
+| **Amendment** | Changes or additions to an already published Recommendation; same approval as the Recommendation |
 | **Corrigendum** | Corrections to a published Recommendation (same approval as amendment) |
 | **Erratum** | Correction of publication/editorial errors; published by TSB with Chairman concurrence |
 | **Annex** | Integral material necessary for completeness; same approval as the Recommendation |
@@ -61,24 +61,15 @@ ITU-T | ISO/IEC common text (2014).
 
 Details: [references/a1-working-methods.md](references/a1-working-methods.md).
 
-## Document types by lifecycle stage
-
-| Document type | Meaning | Approval |
-|---------------|---------|----------|
-| **Recommendation** | Normative output of a study group | TAP or AAP |
-| **Amendment** | Changes/additions to published Recommendation | Same approval as the Recommendation |
-| **Corrigendum** | Corrections to published Recommendation | Same approval as amendment |
-| **Erratum** | Publication/editorial error fix | Published by TSB with Chairman concurrence (no SG approval) |
-| **Annex** (integral) | Material necessary for completeness | Same approval as Recommendation |
-| **Appendix** (non-integral) | Supplementary, not essential | Agreed by study group (not full approval) |
-
 ## Recommendation clause structure
 
-Per the Rules for presentation of ITU-T | ISO/IEC common text:
+Common text follows the Rules for presentation. An ITU-T-only Recommendation
+adds mandatory Summary and Keywords and uses Roman-numeral appendices
+instead of non-integral annexes - see `references/authors-guide.md`.
 
 | Clause | Element | Content |
 |--------|---------|---------|
-| *(preliminary)* | Cover page, Contents, Foreword, Introduction | Roman numeral pages |
+| *(preliminary)* | Cover page, **Summary**, **Keywords**, History, Foreword, Contents, Introduction | Roman numeral pages; Summary and Keywords are mandatory |
 | 1 | **Scope** | Defines subject and limits; no requirements |
 | 2 | **Normative references** | Documents whose provisions are referenced normatively |
 | 3 | **Definitions** *(optional)* | Terms defined for this Recommendation. Subdivided into 3.1 "Terms defined elsewhere" and 3.2 "Terms defined in this Recommendation" (if both are used). |
@@ -86,7 +77,8 @@ Per the Rules for presentation of ITU-T | ISO/IEC common text:
 | 5 | **Conventions** *(optional)* | Any particular notation used |
 | 6+ | **Text** | Body of the Recommendation |
 | Annex A+ | **Integral annexes** | Normative material (same approval as Recommendation) |
-| Annex (continues) | **Non-integral annexes** | Informative/supplementary (SG agreement, not full approval) |
+| Annex (continues) | **Non-integral annexes** | Informative/supplementary (SG agreement, not full approval); common text only |
+| Appendix I, II... | **Appendices** | Non-integral; ITU-T-only documents use these instead of non-integral annexes |
 | *(last, optional)* | **Bibliography** | Informative references not cited normatively; heading style `Appendix_No & title` with page break before |
 | *(last)* | **Index** *(optional)* | |
 
@@ -101,11 +93,11 @@ Upstream source URL (for refresh):
 
 - `https://www.itu.int/en/ITU-T/studygroups/Documents/Doc-ITUT-Recs-Skelet.docx`
 
-All ITU-T templates -- this skeleton, the DDP template per study group, the
-Supplement and common-text skeletons, Implementer's Guides, Technical Papers
-and Reports, and the work-item justification forms -- are indexed at
-<https://www.itu.int/en/ITU-T/studygroups/Pages/templates.aspx>. Download from
-there instead of reusing the wrong document type as a base.
+All ITU-T templates (this skeleton, the DDP template per study group,
+Supplement/common-text skeletons, Implementer's Guides, Technical Papers and
+Reports, justification forms) are indexed at
+<https://www.itu.int/en/ITU-T/studygroups/Pages/templates.aspx>; download from
+there rather than reusing the wrong document type.
 
 ### Subdivision numbering
 
@@ -116,12 +108,15 @@ there instead of reusing the wrong document type as a base.
 Details: [references/terms-and-numbering.md](references/terms-and-numbering.md)
 (term formatting in clause 3, subdivision numbering, the Bibliography
 clause), [references/rules-recommendation-structure.md](references/rules-recommendation-structure.md)
-(full Rules extract, including the ITU-T | ISO/IEC common text conventions).
+(full Rules extract, including the ITU-T | ISO/IEC common text conventions),
+[references/authors-guide.md](references/authors-guide.md) (Author's Guide:
+boilerplates, fonts, appendices, definitions, Annex D, amendments).
 
 ## Reference files
 
 - [references/a1-working-methods.md](references/a1-working-methods.md) -- detailed extract from Rec. ITU-T A.1: working methods, meeting and rapporteur-group procedures
 - [references/rules-recommendation-structure.md](references/rules-recommendation-structure.md) -- detailed extract from the Rules for presentation: clauses, lists, figures, tables, notes, normative words, annexes, common text
+- [references/authors-guide.md](references/authors-guide.md) -- Author's Guide (06/2023): arrangement, boilerplates, numbering and title, definitions, appendices, fonts, revision marks, amendments, quality checklist
 - [references/terms-and-numbering.md](references/terms-and-numbering.md) -- term paragraphs in clause 3, subdivision numbering, the Bibliography clause
 
 ## Cross-references

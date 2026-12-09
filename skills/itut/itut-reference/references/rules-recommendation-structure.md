@@ -5,18 +5,32 @@ Extracted from: Rules for presentation of ITU-T | ISO/IEC common text (September
 
 ## Purpose
 
-Establishes presentation rules for documents that are intended to be both
-ITU-T Recommendations and ISO/IEC International Standards. Based on the
-"Author's guide for drafting ITU-T Recommendations" and ISO/IEC Directives,
-Part 2. A template is available from TSB and ITTF.
+Presentation rules for documents that are both ITU-T Recommendations and
+ISO/IEC International Standards, based on the common-text Rules and the
+ISO/IEC Directives, Part 2. A template is available from TSB and ITTF.
+
+**This file covers common text only.** A Recommendation produced by ITU-T
+alone follows the *Author's guide for drafting ITU-T Recommendations*
+(06/2023) - element arrangement, Summary/Keywords, clause boilerplates,
+fonts, and Annexes B-E: `authors-guide.md`.
+
+### Where the two regimes differ
+
+| Topic | ITU-T only | Common text |
+|---|---|---|
+| Non-integral material | Appendices `I`, `II`, `III` with Roman-numeral numbering (`clause II.3`, `Table IV.2`, `Equation III-1`) | Non-integral annexes that continue the annex letter sequence |
+| Statement under the title | "(This appendix does not form an integral part of this Recommendation.)" | "(This annex does not form an integral part of this Recommendation \| International Standard.)" |
+| Self-reference | "this Recommendation" | "this Recommendation \| International Standard" |
 
 ______________________________________________________________________
 
-## General arrangement of elements
+## General arrangement of elements (common text)
 
 | Element | Numbering | Required? |
 |---------|-----------|-----------|
 | Cover page | None | Yes |
+| Summary | None | Yes |
+| Keywords | None | Yes |
 | Contents | None | Optional |
 | Foreword | None | Yes |
 | Introduction | None | Optional |
@@ -33,6 +47,25 @@ ______________________________________________________________________
 
 Preliminary material (cover page through introduction) uses lowercase roman
 numerals. Core text starts on page 1.
+
+### Common-text boilerplates
+
+Clause 2: "The following Recommendations and International Standards contain
+provisions which, through reference in this text, constitute provisions of
+this Recommendation | International Standard. At the time of publication, the
+editions indicated were valid. All Recommendations and Standards are subject
+to revision, and parties to agreements based on this Recommendation |
+International Standard are encouraged to investigate the possibility of
+applying the most recent edition of the Recommendations and Standards listed
+below. Members of IEC and ISO maintain registers of currently valid
+International Standards. The Telecommunication Standardization Bureau of the
+ITU maintains a list of currently valid ITU-T Recommendations."
+
+Clause 3: "For the purposes of this Recommendation | International Standard,
+the following definitions apply:"
+
+Clause 4: "For the purposes of this Recommendation | International Standard,
+the following abbreviations apply:"
 
 ______________________________________________________________________
 
@@ -174,7 +207,10 @@ ______________________________________________________________________
 
 ______________________________________________________________________
 
-## Integral vs non-integral annexes
+## Integral vs non-integral annexes (common text)
+
+An ITU-T-only Recommendation uses appendices instead of non-integral annexes -
+see `authors-guide.md` -> **Annexes and Appendices**.
 
 ### Integral annex
 
