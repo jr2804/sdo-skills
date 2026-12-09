@@ -1,5 +1,18 @@
 name: release
 
+# Append [skip release] to the message of the commit the tag points at to skip
+# this workflow: no bundle, no GitHub release.
+#
+# The usual `contains(github.event.head_commit.message, '[skip release]')` guard
+# does not work here. This workflow triggers on a tag push, and a tag push has
+# no commit payload: `github.event.head_commit` is null, so that test is always
+# false and the release would run anyway. The marker has to be read from the
+# commit the tag resolves to, which is what the guard step below does after
+# checkout has fetched the tag.
+#
+# The tag itself is left in place. To suppress a release whose tag already
+# exists, move the tag onto a commit that carries the marker.
+
 on:
 
   push:
@@ -27,10 +40,23 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v5
 
+    - name: Check for skip marker
+      id: guard
+      run: |
+        message="$(git log -1 --pretty=%B)"
+        if grep -qF '[skip release]' <<< "$message"; then
+          echo "skip=true" >> "$GITHUB_OUTPUT"
+          echo "Commit carries [skip release]; skipping the release."
+        else
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+        fi
+
     - name: Bundle skills tree
+      if: steps.guard.outputs.skip != 'true'
       run: zip -r "skills-${GITHUB_REF_NAME#v}.zip" skills
 
     - name: Create release
+      if: steps.guard.outputs.skip != 'true'
       uses: softprops/action-gh-release@v3
       with:
 
