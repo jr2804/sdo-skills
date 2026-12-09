@@ -359,3 +359,89 @@ ______________________________________________________________________
 - Neutral, non-suffering language: "has dyslexia" not "suffers from dyslexia";
   "wheelchair user" not "wheelchair-bound"
 - "living with HIV" not "HIV-infected"
+
+______________________________________________________________________
+
+## 12. ITU-specific forms
+
+Items outside the eleven general sections, still part of the Style Guide.
+
+### Instruments of the Union
+
+Constitution, Convention and Administrative Regulations (International
+Telecommunication Regulations, Radio Regulations). In all but texts of
+extreme legal import, use the short forms "ITU Constitution" and "ITU
+Convention", without place, year or amending instruments.
+
+Resolutions and decisions carry the place and year in brackets as part of the
+number, never omitted: "Resolution 80 (Rev. Marrakesh, 2002)", "Resolution
+213 (Dubai, 2018)".
+
+### Forms of address and titles
+
+- Use "Mr" and "Ms" in working documents; omit academic titles (Dr, Prof.).
+- Keep H.E., H.R.H., Rev., Lord, Sir.
+
+### Capitalized titles
+
+The recent ITU trend is to capitalise only the core part of an entity name:
+"Council Working Group on security definitions and terminology", "ITU-T
+Focus Group on smart grid".
+
+### Compass points
+
+Lower case (north, south-east) unless they name a major region or carry a
+political sense (East Africa, the West, the global South) or are coordinates
+("north of latitude 30 degrees North").
+
+### References to documents and divisions
+
+Lower case for "paragraph", "section", "item", "page", "agenda"; the
+section sign (§, §§ for plural) may replace "section". Two exceptions are
+capitalised:
+**Recommendation** (a standard of a Sector) and **Question** (a formal study
+text).
+
+### Currency
+
+Use the ISO 4217 three-letter code before the amount: CHF 2 million,
+USD 10 500, EUR 1 000. Spelled-out names stay lower case (Swiss francs).
+
+### Dates and times, abbreviated
+
+Months: first three letters plus a full stop, except May, June and July.
+Days: Mon., Tues., Wed., Thurs., Fri., Sat., Sun.; in a table column
+M T W T F S S.
+
+### Domain names and the ampersand
+
+Domain suffixes sit in inverted commas: ".int", ".ch". Do not use "&" for
+"and" in text, headings or titles, except in established names and
+abbreviations (AT&T, R&D, C&P) or where space is limited in a table.
+
+### Footnotes
+
+There is no single ITU-wide footnote system; consistency inside the document
+is what matters. Final acts, reports, resolutions and decisions of PP, WCIT,
+WRC, WTSA and WTDC follow the French format (indicator before the
+punctuation); other documents follow the English format (after it).
+
+### ITU word list
+
+Annex A of the Style Guide is the authoritative list of ITU spellings and
+compounds (e.g. "standalone", "standards-development organization",
+"start-up" as noun/adjective vs "start up" as verb). Check it before
+coining a form. The current edition is published under
+<https://www.itu.int/en/language-tools>.
+
+### ITU-T Recommendations
+
+The Style Guide defers the editorial rules of ITU-T Recommendations to TSB.
+For drafting and reviewing a Recommendation, use the Author's Guide rules
+in `itut-reference` -> `references/authors-guide.md` instead.
+
+### Thousands separator
+
+The general rule (spaces, "3 426 000") is what this skill prescribes. The
+Author's Guide recommends the apostrophe ("1'000'000") for ITU-T
+Recommendations; follow it in a Recommendation and this rule everywhere else.

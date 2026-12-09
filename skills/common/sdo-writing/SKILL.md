@@ -14,8 +14,9 @@ Two rule families live here:
   structure, revision. Detail: `references/prose-quality.md`.
 - **Mechanical conventions** -- spelling, hyphens, numbers, dates,
   capitalisation, abbreviations, lists, non-discriminatory language.
-  Detail: `references/mechanical-conventions.md` (11-section extract from the
-  ITU English Language Style Guide, 2024).
+  Detail: `references/mechanical-conventions.md` (12-section extract from the
+  ITU English Language Style Guide, 2024, including the ITU-specific forms and
+  the word-list pointer).
 
 ## Precedence
 
@@ -88,7 +89,7 @@ SDO-agnostic; the per-SDO drafting skill wins on spelling variant.
 | **telecommunication** | Noun: "telecommunications"; Adjective: "telecommunication" |
 | **ICT** | Full form: "information and communication technology" (NOT communications); adjective: "ICT" only |
 | **Hyphens** | Minimum use; non-, self-, quasi-, ex- always hyphenated; cyber and tele not hyphenated; e- always hyphenated |
-| **Numbers** | Spell out 0-9; figures for >=10, measurements, money, dates; use spaces not commas in large numbers |
+| **Numbers** | Spell out 0-9; figures for >=10, measurements, money, dates; use spaces not commas in large numbers (ITU-T Recommendations: apostrophes, see `mechanical-conventions.md` section 12) |
 | **Dates** | 17 January 1958; time 24h: 2100 hours; time 12h: 9 a.m., 1.15 p.m. |
 | **Ranges** | "from ... to ..." or "13 360-13 410 kHz" -- never mix |
 | **Decimals** | Precede with zero: 0.3; "per cent" in text, "%" in tables |
@@ -103,9 +104,11 @@ SDO-agnostic; the per-SDO drafting skill wins on spelling variant.
 
 - `references/prose-quality.md` -- the 16 core rules in full, the eleven
   review checks, and the before/after correction table
-- `references/mechanical-conventions.md` -- the 11-section ITU ELSG extract:
+- `references/mechanical-conventions.md` -- the 12-section ITU ELSG extract:
   written style, spelling, hyphens, punctuation, adjectives, numbers, proper
-  names, capitalization, abbreviations, layout, non-discriminatory language
+  names, capitalization, abbreviations, layout, non-discriminatory language,
+  plus ITU-specific forms (instruments, titles, currency, footnotes) and the
+  Annex A word-list pointer
 - `sdo-docx` -- .docx style rules and safe editing operations (tracked
   changes: keep every edit minimal -- see `tracked-changes-advanced.md`)
 - `sdo-drafting` -- deliverable skeletons, requirements language, numbering,
