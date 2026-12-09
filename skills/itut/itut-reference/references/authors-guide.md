@@ -4,10 +4,10 @@ Source: *Author's guide for drafting ITU-T Recommendations* (06/2023), ITU-T
 Editing guidelines, TSAG TD294.
 <https://www.itu.int/dms_pub/itu-t/oth/0a/0f/T0A0F0000040005PDFE.pdf>
 
-Applies to Recommendations produced by ITU-T alone. ITU-T | ISO/IEC common
-text follows the *Rules for presentation of ITU-T | ISO/IEC common text*
-instead - see `rules-recommendation-structure.md`. The guide is an
-informative ITU publication; extract its rules, do not reproduce its text.
+Applies to Recommendations produced by ITU-T alone. Common text developed
+jointly with ISO/IEC follows the *Rules for presentation of ITU-T and ISO/IEC
+common text* instead - see `rules-recommendation-structure.md`. The guide is
+an informative ITU publication; extract its rules, do not reproduce its text.
 
 ## Arrangement of elements
 
