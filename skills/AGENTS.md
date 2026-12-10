@@ -37,6 +37,9 @@ skills/
 
 - `SKILL.md` starts with YAML frontmatter carrying `name` (display label) and
   `description`. The body starts at `##`; `#` is reserved for the title.
+  The block must parse as YAML: quote any value that contains an apostrophe
+  (double quotes, or `''` inside single quotes), because the installer and
+  `mise run lint:skills` both drop a skill whose frontmatter does not parse.
 - `description` is third person, says **what** the skill covers and **when** to
   fire ("Use when the user asks for ..."). It is the only text an agent sees
   before loading the skill, so it must contain the trigger vocabulary.

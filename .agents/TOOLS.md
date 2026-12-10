@@ -67,7 +67,7 @@ committed. Revisit only if a tool becomes mandatory for the workflow.
 | ------- | ------- |
 | `mise dev` | `uv sync -U --dev --all-extras --all-groups` |
 | `mise test` / `mise lint` / `mise format` / `mise sort` / `mise spell` | Single-purpose quality steps |
-| `mise lint:skills` | `scripts/lint_skills.py` — skill structure, refs, size budget |
+| `mise lint:skills` | `scripts/lint_skills.py` — skill structure, YAML frontmatter, refs, size budget |
 | `mise format-md` | rumdl over `src/`, `docs/`, `tests/`, repo root (incl. `.agents/`) |
 | `mise all` | Full gate: test, lint, lint:skills, sort, spell, format, format-md, docs |
 | `scripts/gen_credits.py` | Renders the dependency credit table, inlined by `docs/credits.md` |

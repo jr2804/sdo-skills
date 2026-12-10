@@ -2,8 +2,10 @@
 
 Checks (errors fail the run, warnings only report):
 
-- every skill directory contains a ``SKILL.md`` with YAML frontmatter
-  carrying ``name`` and ``description``
+- every skill directory contains a ``SKILL.md`` with valid YAML frontmatter
+  carrying ``name`` and ``description`` (a frontmatter block that no YAML
+  parser accepts is an error, even when a line-by-line split would find the
+  keys)
 - the directory name is a valid skill ID (kebab-case, no length overflow)
 - path references (``references/``, ``assets/``, ``scripts/``, ``examples/``,
   ``tools/``) point at files that exist inside the skill directory, or in
@@ -29,6 +31,8 @@ import re
 import sys
 from dataclasses import dataclass, field as dataclasses_field
 from pathlib import Path
+
+import yaml
 
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SKILL_REF_RE = re.compile(r"(?<![\w/-])((?:sdo|etsi|3gpp|itut|officecli)(?:-[a-z0-9]+)+)(?![\w-]|\.\w)")
@@ -174,12 +178,20 @@ def check_skill(skill_dir: Path, ctx: Context) -> None:
         ctx.report.add("error", skill_file, 1, f"directory name {skill_id!r} is not a valid skill ID")
 
     text = skill_file.read_text(encoding="utf-8")
-    fields = parse_frontmatter(text)
-    if not fields:
+    try:
+        fields: dict[str, str] | None = parse_frontmatter(text)
+    except yaml.YAMLError as exc:
+        mark = getattr(exc, "problem_mark", None)
+        line = mark.line + 2 if mark is not None else 1
+        problem = getattr(exc, "problem", None) or str(exc)
+        ctx.report.add("error", skill_file, line, f"frontmatter is not valid YAML: {problem}")
+        fields = None
+    if fields == {}:
         ctx.report.add("error", skill_file, 1, "missing YAML frontmatter")
-    for key in ("name", "description"):
-        if not fields.get(key):
-            ctx.report.add("error", skill_file, 1, f"frontmatter has no {key!r}")
+    elif fields is not None:
+        for key in ("name", "description"):
+            if not fields.get(key):
+                ctx.report.add("error", skill_file, 1, f"frontmatter has no {key!r}")
 
     body = split_frontmatter(text)
     size = len(body.encode("utf-8"))
@@ -196,16 +208,23 @@ def check_skill(skill_dir: Path, ctx: Context) -> None:
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:
-    """Return the scalar top-level fields of the YAML frontmatter."""
+    """Return the scalar top-level fields of the YAML frontmatter.
+
+    Raises ``yaml.YAMLError`` when the frontmatter exists but does not parse.
+    A line-by-line split is not enough: it accepts a single-quoted scalar that
+    contains an apostrophe (``'Author's guide'``), which every YAML parser
+    rejects, so the installer silently drops the skill while the linter stays
+    green.
+    """
     match = FRONTMATTER_RE.match(text)
     if not match:
         return {}
-    fields: dict[str, str] = {}
-    for line in match.group(1).splitlines():
-        key, sep, value = line.partition(":")
-        if sep and key and not key.startswith(" "):
-            fields[key.strip()] = value.strip().strip("'\"")
-    return fields
+    data = yaml.safe_load(match.group(1))
+    if data is None:
+        return {}
+    if not isinstance(data, dict):
+        raise yaml.YAMLError("frontmatter is not a YAML mapping")
+    return {str(key): str(value) for key, value in data.items() if value is not None}
 
 
 def split_frontmatter(text: str) -> str:

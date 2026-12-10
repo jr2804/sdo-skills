@@ -1,6 +1,6 @@
 ---
 name: itut-reference
-description: 'ITU-T organisation, roles and terminology, plus the structure, approval and amendment of ITU-T Recommendations. Use when the agent needs to know how ITU-T works (study groups, working parties, rapporteurs, Questions, WTSA/TSAG/TSB, meeting procedures), how a Recommendation is structured (clause order, annex conventions, terms, numbering), how it is approved (TAP/AAP), how amendments and corrigenda are handled, or how ITU-T | ISO/IEC common text works. Sources: Rec. ITU-T A.1 (09/2019), Author's guide for drafting ITU-T Recommendations (06/2023), Rules for presentation of ITU-T | ISO/IEC common text (2014).'
+description: "ITU-T organisation, roles and terminology, plus the structure, approval and amendment of ITU-T Recommendations. Use when the agent needs to know how ITU-T works (study groups, working parties, rapporteurs, Questions, WTSA/TSAG/TSB, meeting procedures), how a Recommendation is structured (clause order, annex conventions, terms, numbering), how it is approved (TAP/AAP), how amendments and corrigenda are handled, or how ITU-T | ISO/IEC common text works. Sources: Rec. ITU-T A.1 (09/2019), Author's guide for drafting ITU-T Recommendations (06/2023), Rules for presentation of ITU-T | ISO/IEC common text (2014)."
 ---
 
 # ITU-T Reference
