@@ -6,6 +6,8 @@ on:
     paths:
     - 'docs/**'
     - 'zensical.toml'
+    # docs/index.md inlines README.md, so a README change changes the site.
+    - 'README.md'
   workflow_dispatch:
 permissions:
   contents: read
