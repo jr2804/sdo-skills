@@ -1,5 +1,9 @@
 # SDO Skills
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/jr2804/sdo-skills/main/assets/readme/banner.png" alt="sdo-skills — portable agent skills for standards contributions and deliverables" width="100%">
+</p>
+
 > Portable agent skills for writing standards contributions and deliverables (ETSI, 3GPP, ITU-T)
 
 <p align="center">
