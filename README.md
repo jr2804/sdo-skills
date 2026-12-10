@@ -9,6 +9,38 @@
 
 ---
 
+## Quick start
+
+Install the skills into a project, or serve a checkout live over MCP:
+
+```bash
+# Install into the current project; pick the layers and skills when prompted.
+npx skills add jr2804/sdo-skills
+
+# Or serve the ready-made 3GPP skillset over MCP from a checkout.
+git clone https://github.com/jr2804/sdo-skills && cd sdo-skills
+uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync --config skillsets
+uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp serve --config skillsets --skillset 3gpp
+```
+
+Both paths read the same tree; the sections below explain what it holds and how
+to select the layers a project needs.
+
+## Contents
+
+- [Quick start](#quick-start)
+- [What this is](#what-this-is)
+- [Layers](#layers)
+- [Skills](#skills)
+- [Tools pull on demand](#tools-pull-on-demand)
+- [Using the skills](#using-the-skills)
+- [Scope and limitations](#scope-and-limitations)
+- [Routing evals](#routing-evals)
+- [Repository layout](#repository-layout)
+- [Development](#development)
+- [Contributing](#contributing)
+- [License](#license)
+
 ## What this is
 
 Agent skills that carry the domain knowledge for standards work: which committee
@@ -46,8 +78,7 @@ never loads 3GPP or ITU-T skills.
 | 3GPP     | `3gpp-basics`, `3gpp-meetings`, `3gpp-working-groups`, `3gpp-releases`, `3gpp-specifications`, `3gpp-tdocs`, `3gpp-change-request`, `3gpp-portal-authentication` |
 | ITU-T    | `itut-reference`, `itut-contributions` |
 
-Nineteen skills today, down from twenty-three before the consolidation
-pass. Open work is tracked as beads issues (`bd list`).
+Nineteen skills today. Open work is tracked as beads issues (`bd list`).
 
 ## Tools pull on demand
 
@@ -57,12 +88,12 @@ nothing but mise (or a package manager) on PATH:
 
 ```bash
 mise x github:iOfficeAI/OfficeCLI -- officecli view report.docx text
-mise x uv -- uv run scripts/add_bookmarks.py --doc report.docx --spec spec.json
+mise x uv -- uv run skills/common/sdo-docx/scripts/add_bookmarks.py \
+  --doc report.docx --spec spec.json
 ```
 
 Helper scripts carry their dependencies as PEP 723 inline metadata, so
-`mise x uv -- uv run <script>` installs what it needs. The linter enforces
-the convention.
+`mise x uv -- uv run <script>` installs what it needs.
 
 ## Using the skills
 
@@ -138,9 +169,22 @@ already there:
 Paths are listed, not submoduled, so the same checkout serves an ETSI, a 3GPP and
 an ITU-T project without duplication.
 
+## Scope and limitations
+
+- **Skill text only.** Nothing here executes: hosts load `SKILL.md` and follow
+  it, so the repository ships instructions, not a runtime.
+- **No document engine.** DOCX work relies on `officecli` and the bundled helper
+  scripts, pulled on demand; the skills describe the operations, they do not
+  perform them.
+- **Routing evals check descriptions, not answers.** `evals/routing.json` says
+  which skill should answer a request; it does not grade the output.
+- **Processes change.** Each skill cites the directive, guide or Recommendation
+  it was written against; re-check the current edition before relying on a
+  clause.
+
 ## Routing evals
 
-`evals/routing.json` holds 42 requests with the skill that should answer them.
+`evals/routing.json` holds 49 requests with the skill that should answer them.
 After a merge, when a description has become broader than the skill behind it,
 the evals are what shows it. The linter fails when a case names a skill that
 does not exist and warns when a skill of the tree is expected by no case.
@@ -163,14 +207,16 @@ sdo-skills/
 ## Development
 
 ```bash
-mise dev              # install dependencies (uv sync)
+mise install          # install the pinned tool versions (ruff, ty, rumdl, pyreorder, ...)
+mise dev              # sync dev dependencies into .venv
 mise lint:skills      # validate skill structure, frontmatter, references, budget
 mise test             # pytest with the 100% coverage gate
 mise lint             # ruff
+mise typecheck        # ty
 mise sort             # check the structural order of the modules (pyreorder)
 mise format           # ruff format, import order, pyreorder
 mise format-md        # rumdl
-mise all              # everything above
+mise all              # full gate: test, lint, skills, format, docs
 mise docs             # build the documentation site
 ```
 
