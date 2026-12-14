@@ -1,0 +1,7 @@
+# The optional ETSI portal tool, kept as its own skillset so etsi can include it
+# without making the source mandatory.
+
+[skillsets.etsi-tools]
+title = "ETSI Portal Tools"
+description = "The ETSI portal tool, served as an optional source."
+sources = [{ path = "https://forge.etsi.org/rep/reimes/etsi-portal-tool", optional = true }]

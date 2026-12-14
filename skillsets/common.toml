@@ -1,0 +1,7 @@
+# The shared base skillset. The writer skillsets include it; sources are
+# repository references, so sync once, then serve from anywhere.
+
+[skillsets.common]
+title = "SDO Common"
+description = "Shared skills of jr2804/sdo-skills: sdo-docx, sdo-drafting, sdo-ipr, sdo-project-setup, sdo-writing."
+sources = ["jr2804/sdo-skills/skills/common"]

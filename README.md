@@ -115,31 +115,28 @@ skills directory; choose the skills of the layers a project needs.
 
 [`skillsets-mcp`](https://github.com/jr2804/skillsets-mcp) serves the same
 checkout live over MCP instead — one server per skillset, nothing copied, so an
-update is a `git pull`. It reads configuration files that name groups of
-sources and a skillset that selects them (discovered like mise, or passed with
-`--config`):
+update is a `git pull`. It reads configuration files that declare named
+skillsets with their own `sources` and the other skillsets they `include`
+(discovered like mise, or passed with `--config`):
 
 ```toml
-[groups.common]
+[skillsets.common]
 sources = ["jr2804/sdo-skills/skills/common"]
 
-[groups.3gpp]
-sources = ["jr2804/sdo-skills/skills/3gpp"]
-
-[skillset]
-name = "3gpp"
+[skillsets.3gpp]
 title = "3GPP Writer"
 description = "The 3GPP standards-writing skills."
-groups = ["common", "3gpp"]
+include = ["common"]
+sources = ["jr2804/sdo-skills/skills/3gpp"]
 ```
 
-Ready-made configurations for the three writer skillsets live in
-[`skillsets/`](skillsets): `groups.toml` defines the groups once, and
-`etsi.toml`, `3gpp.toml` and `itut.toml` only declare their skillset. Pass the
-whole directory so the merge sees all of them, and name the skillset — `serve`
-refuses to guess when more than one is declared. The files reference
-`jr2804/sdo-skills` by repository, so they work from any directory after one
-`sync`.
+Ready-made configurations for the writer skillsets live in
+[`skillsets/`](skillsets): `common.toml` defines the shared base,
+`etsi-tools.toml` the optional portal tool, and `etsi.toml`, `3gpp.toml` and
+`itut.toml` each declare a writer skillset that includes them. Pass the whole
+directory so the merge sees all of them, and name the skillset — `serve` refuses
+to guess when more than one is declared. The files reference `jr2804/sdo-skills`
+by repository, so they work from any directory after one `sync`.
 
 ```bash
 uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync --config skillsets
@@ -152,9 +149,8 @@ working when the directory later gains another skillset.
 
 `sync` fetches the git sources into a cache and records the resolved commit;
 `serve` reads that cache and never fetches. The `3gpp` and `itut` skillsets need
-this tree alone; an `etsi` skillset also needs a source that provides
-`etsi-portal-tool` and `etsi-meeting-report` (an ETSI-internal repository) and
-should mark it `optional = true` elsewhere.
+this tree alone; `etsi` also includes `etsi-tools`, whose ETSI-internal source is
+marked `optional = true` and skipped when unavailable.
 
 Point an OpenCode project at the layers it needs instead, when the checkout is
 already there:
@@ -199,7 +195,7 @@ does not exist and warns when a skill of the tree is expected by no case.
 sdo-skills/
   skills/                 # the product: layered skill tree
     common/  etsi/  3gpp/  itut/
-  skillsets/             # shared groups + ready-made skillset declarations
+  skillsets/             # one file per skillset: common, etsi, etsi-tools, 3gpp, itut
   evals/                  # routing cases (prompt -> expected skill)
   src/sdo_skills/         # package metadata; the linter lives in scripts/
   scripts/                # lint_skills.py and friends

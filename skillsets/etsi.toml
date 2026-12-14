@@ -1,7 +1,8 @@
-# The ETSI writer skillset. The groups live in groups.toml; pass the whole
-# directory so the merge sees both files: --config skillsets --skillset etsi
+# The ETSI writer skillset. Pass the whole directory so the merge sees every
+# skillset file: --config skillsets --skillset etsi
 
 [skillsets.etsi]
 title = "ETSI Writer"
 description = "The ETSI writing skills of jr2804/sdo-skills."
-groups = ["common", "etsi", "etsi-tools"]
+include = ["common", "etsi-tools"]
+sources = ["jr2804/sdo-skills/skills/etsi"]
