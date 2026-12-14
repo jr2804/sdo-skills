@@ -1,7 +1,8 @@
-# The ITU-T writer skillset. The groups live in groups.toml; pass the whole
-# directory so the merge sees both files: --config skillsets --skillset itut
+# The ITU-T writer skillset. Pass the whole directory so the merge sees every
+# skillset file: --config skillsets --skillset itut
 
 [skillsets.itut]
 title = "ITU-T Writer"
 description = "The ITU-T writing skills of jr2804/sdo-skills."
-groups = ["common", "itut"]
+include = ["common"]
+sources = ["jr2804/sdo-skills/skills/itut"]
