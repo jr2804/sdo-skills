@@ -5,4 +5,4 @@
 title = "3GPP Writer"
 description = "The 3GPP writing skills of jr2804/sdo-skills."
 include = ["common"]
-sources = ["jr2804/sdo-skills/skills/3gpp"]
+sources = ["gh:jr2804/sdo-skills/skills/3gpp"]

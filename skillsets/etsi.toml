@@ -5,4 +5,4 @@
 title = "ETSI Writer"
 description = "The ETSI writing skills of jr2804/sdo-skills."
 include = ["common", "etsi-tools"]
-sources = ["jr2804/sdo-skills/skills/etsi"]
+sources = ["gh:jr2804/sdo-skills/skills/etsi"]
