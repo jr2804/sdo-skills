@@ -5,4 +5,4 @@
 title = "ITU-T Writer"
 description = "The ITU-T writing skills of jr2804/sdo-skills."
 include = ["common"]
-sources = ["jr2804/sdo-skills/skills/itut"]
+sources = ["gh:jr2804/sdo-skills/skills/itut"]

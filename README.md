@@ -121,13 +121,13 @@ skillsets with their own `sources` and the other skillsets they `include`
 
 ```toml
 [skillsets.common]
-sources = ["jr2804/sdo-skills/skills/common"]
+sources = ["gh:jr2804/sdo-skills/skills/common"]
 
 [skillsets.3gpp]
 title = "3GPP Writer"
 description = "The 3GPP standards-writing skills."
 include = ["common"]
-sources = ["jr2804/sdo-skills/skills/3gpp"]
+sources = ["gh:jr2804/sdo-skills/skills/3gpp"]
 ```
 
 Ready-made configurations for the writer skillsets live in
@@ -135,8 +135,9 @@ Ready-made configurations for the writer skillsets live in
 `etsi-tools.toml` the optional portal tool, and `etsi.toml`, `3gpp.toml` and
 `itut.toml` each declare a writer skillset that includes them. Pass the whole
 directory so the merge sees all of them, and name the skillset — `serve` refuses
-to guess when more than one is declared. The files reference `jr2804/sdo-skills`
-by repository, so they work from any directory after one `sync`.
+to guess when more than one is declared. The files use the `gh:` backend prefix
+to reference `jr2804/sdo-skills`, so they work from any directory after one
+`sync`.
 
 ```bash
 uvx --from "git+https://github.com/jr2804/skillsets-mcp" skillsets-mcp sync --config skillsets

@@ -31,6 +31,26 @@ def test_skillsets_use_the_current_grammar() -> None:
             if child not in declared:
                 msg = f"skillset {name!r} includes unknown skillset {child!r}"
                 raise AssertionError(msg)
+        sources = table.get("sources", [])
+        if not isinstance(sources, list):
+            msg = f"skillset {name!r}: 'sources' must be a list"
+            raise AssertionError(msg)
+        for entry in sources:
+            locator = _locator(entry)
+            if not locator.startswith("gh:") and "://" not in locator and not locator.startswith("git@"):
+                msg = f"skillset {name!r}: source {locator!r} needs an explicit backend prefix such as 'gh:'"
+                raise AssertionError(msg)
+
+
+def _locator(entry: object) -> str:
+    if isinstance(entry, str):
+        return entry
+    if isinstance(entry, dict):
+        path = entry.get("path")
+        if isinstance(path, str):
+            return path
+    msg = f"source must be a string or a table with 'path', got {entry!r}"
+    raise AssertionError(msg)
 
 
 def _declared() -> dict[str, dict[str, object]]:
